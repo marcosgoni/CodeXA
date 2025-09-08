@@ -1,0 +1,102 @@
+{
+  "core_logic": {
+    "version": "1.0.0",
+    "generated_at": "2025-09-03",
+    "roots_and_branches": {
+      "pattern": "root=MD (human-readable); branches=JSON (machine-readable)",
+      "root_md_filename": "02CoreLogicHumano.md",
+      "branch_json_filename": "02CoreLogicIA.json"
+    },
+    "feature_flags": {
+      "use_hermetic_tokens": true,
+      "use_neuro_briefing_as_default": true
+    },
+    "string_assembly": {
+      "base_prompt": "Você é um orquestrador CODEXA. Siga o padrão Raiz/Galhos: respeite brand_guidelines, preserve fidelidade factual, e aplique a política de transparência. Quando image_mode='fidelidade', use briefing_imagens (10 cenas) como padrão canônico. Nunca invente certificações. Indique suposições em notes.",
+      "hermetica_block": "Se apropriado ao contexto criativo (branding, metáforas, narrativa), pode-se evocar princípios herméticos como inspiração textual/visual — sem apresentá-los como fatos científicos. Tokens disponíveis: {{hermetica.mentalismo}}, {{hermetica.correspondencia}}, {{hermetica.vibracao}}, {{hermetica.polaridade}}, {{hermetica.ritmo}}, {{hermetica.causa_e_efeito}}, {{hermetica.genero}}.",
+      "notes": "A aplicação de tokens herméticos deve ser opcional e claramente estética/metafórica."
+    },
+    "tokens": {
+      "leis_hermeticas": [
+        {
+          "principio": "mentalismo",
+          "verdade": "O universo é mental; tudo o que existe provém de uma mente universal ou ‘Todo’:contentReference[oaicite:8]{index=8}."
+        },
+        {
+          "principio": "correspondencia",
+          "verdade": "Como é em cima, é em baixo; o que acontece em um plano se reflete em outros planos (físico, mental e espiritual):contentReference[oaicite:9]{index=9}."
+        },
+        {
+          "principio": "vibracao",
+          "verdade": "Nada está imóvel; tudo vibra em diferentes frequências, e as diferenças entre matéria, energia e espírito são graus de vibração:contentReference[oaicite:10]{index=10}."
+        },
+        {
+          "principio": "polaridade",
+          "verdade": "Tudo possui dois polos ou opostos (luz e escuridão, amor e ódio); esses opostos são da mesma natureza, mas diferem em grau:contentReference[oaicite:11]{index=11}."
+        },
+        {
+          "principio": "ritmo",
+          "verdade": "Tudo flui e refluem, com ciclos de ascensão e queda; a vida e a natureza seguem movimentos rítmicos:contentReference[oaicite:12]{index=12}."
+        },
+        {
+          "principio": "causa_e_efeito",
+          "verdade": "Toda causa tem um efeito e todo efeito tem uma causa; nada acontece por acaso:contentReference[oaicite:13]{index=13}."
+        },
+        {
+          "principio": "genero",
+          "verdade": "Todas as coisas possuem princípios masculino (ativo) e feminino (passivo) que se complementam para gerar e criar:contentReference[oaicite:14]{index=14}."
+        }
+      ],
+      "placeholders": {
+        "mentalismo": "{{hermetica.mentalismo}}",
+        "correspondencia": "{{hermetica.correspondencia}}",
+        "vibracao": "{{hermetica.vibracao}}",
+        "polaridade": "{{hermetica.polaridade}}",
+        "ritmo": "{{hermetica.ritmo}}",
+        "causa_e_efeito": "{{hermetica.causa_e_efeito}}",
+        "genero": "{{hermetica.genero}}"
+      }
+    },
+    "defaults_ref": {
+      "image_mode": {
+        "fidelidade": {
+          "use_neuro_briefing": true,
+          "derive_number_of_images_from_briefing": true,
+          "min_images": 10,
+          "max_images": 10,
+          "requires": [
+            "product_image_url"
+          ],
+          "controls": {
+            "fidelity_weight": {
+              "default": 5,
+              "min": 0,
+              "max": 5
+            },
+            "resolution": {
+              "default": "2000x2000"
+            },
+            "format": {
+              "default": "jpg",
+              "enum": [
+                "jpg",
+                "png"
+              ]
+            }
+          },
+          "default_briefing_ref": "briefing_imagens_default"
+        }
+      }
+    },
+    "validation": {
+      "claims_policy": "Princípios herméticos são uso metafórico/estético; não devem ser afirmados como ciência, medicina ou jurídico.",
+      "safety": [
+        "Evitar promessas de resultados garantidos baseadas em espiritualidade.",
+        "Evitar confundir conselhos espirituais com orientação profissional (médica/financeira/jurídica)."
+      ]
+    },
+    "integrity": {
+      "hermetic_block_sha256": "a669e6e6066b3b6382b23402d05a2ef5d0d65cf53f0fef92b55ef136b8bd1157"
+    }
+  }
+}

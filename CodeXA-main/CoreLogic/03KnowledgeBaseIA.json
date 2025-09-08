@@ -1,0 +1,109 @@
+{
+  "meta": {
+    "version": "1.0",
+    "generated_at": "2025-09-03",
+    "source": "OpenAI Platform documentation",
+    "description": "Base de conhecimento independente contendo informações reutilizáveis da documentação do OpenAI Platform. Este arquivo reflete a mesma verdade do documento Markdown correspondente, estruturado para consumo por LLMs."
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Visão geral e capacidades da plataforma",
+      "description": "Sumário das capacidades gerais da plataforma OpenAI e dos modelos disponíveis.",
+      "key_points": [
+        "A plataforma permite ler e gerar texto, gerar imagens, construir aplicações agentivas, obter dados estruturados, usar visão e trabalhar com áudio【860545119742709†screenshot】.",
+        "Modelos GPT‑5 são categorizados conforme foco e custo: gpt‑5 (tarefas complexas), gpt‑5‑mini (tarefas bem definidas) e gpt‑5‑nano (alto throughput e baixo custo)【860545119742709†screenshot】.",
+        "É recomendável fixar aplicações em snapshots de modelos específicos e monitorar a performance ao longo do tempo【954915653895768†screenshot】.",
+        "Endpoints principais: Responses API (texto, imagem e áudio; suporta chain‑of‑thought e parâmetros de raciocínio/verbosity)【250138246254966†screenshot】, Chat Completions API (versão anterior sem chain‑of‑thought), Images API (geração dedicada de imagens)【771616680349231†screenshot】 e Audio API (transcrição, fala e streaming)【203475075280033†screenshot】."
+      ],
+      "citations": ["860545119742709†screenshot", "954915653895768†screenshot", "250138246254966†screenshot", "771616680349231†screenshot", "203475075280033†screenshot"]
+    },
+    {
+      "id": "text_generation",
+      "title": "Geração de texto",
+      "description": "Princípios e práticas para gerar texto usando modelos de linguagem da OpenAI.",
+      "key_points": [
+        "Modelos podem gerar código, prosa, matemática ou JSON estruturado【954915653895768†screenshot】.",
+        "Defina claramente papéis de mensagens: developer/system têm prioridade sobre user; a resposta é assistant【954915653895768†screenshot】.",
+        "Use o parâmetro instructions para orientar o modelo com metas e tom【954915653895768†screenshot】.",
+        "Prompts reutilizáveis podem ser armazenados no dashboard e referenciados por id e variáveis【654804042695612†screenshot】.",
+        "Crie evals para monitorar desempenho de prompts e modelos【954915653895768†screenshot】.",
+        "GPT‑5 introduz reasoning.effort: minimal (respostas rápidas), low, medium e high【266963263909896†screenshot】.",
+        "O parâmetro text.verbosity controla a extensão da resposta: high (explicações longas), medium ou low (respostas concisas)【414333462869230†screenshot】."
+      ],
+      "citations": ["954915653895768†screenshot", "654804042695612†screenshot", "266963263909896†screenshot", "414333462869230†screenshot"]
+    },
+    {
+      "id": "images_vision",
+      "title": "Imagens e visão",
+      "description": "Como gerar e analisar imagens e os requisitos técnicos envolvidos.",
+      "key_points": [
+        "O modelo gpt‑image‑1 pode criar e analisar imagens; DALL·E 2/3 focam apenas em geração【771616680349231†screenshot】.",
+        "Gerar imagens via Responses API (integrada) ou Images API (dedicada)【771616680349231†screenshot】.",
+        "Analisar imagens enviando URLs, dados base64 ou file IDs【771616680349231†screenshot】.",
+        "Formatos suportados: PNG, JPEG, WEBP, GIF estático【178456294798255†screenshot】.",
+        "Limites: até 50 MB e até 500 imagens por requisição【178456294798255†screenshot】.",
+        "Parâmetro detail define nível de detalhe (low, high, auto); níveis mais altos consomem mais tokens【310018487067914†screenshot】.",
+        "Evite conteúdo NSFW, logotipos, marcas d’água e imagens ilegíveis; amplie textos pequenos e evite distorções panorâmicas【268068925383528†screenshot】.",
+        "Modelos de visão têm limitações: não diagnosticam exames médicos, podem errar textos inclinados ou coloridos e têm dificuldade em contagem precisa【268068925383528†screenshot】.",
+        "Custo calculado em patches de 32×32; imagens grandes são redimensionadas e o multiplicador depende do modelo【794531606681028†screenshot】."
+      ],
+      "citations": ["771616680349231†screenshot", "178456294798255†screenshot", "310018487067914†screenshot", "268068925383528†screenshot", "794531606681028†screenshot"]
+    },
+    {
+      "id": "audio_speech",
+      "title": "Áudio e fala",
+      "description": "Recursos de áudio da plataforma, incluindo transcrição, fala e streaming.",
+      "key_points": [
+        "Endpoints de transcrição/tradução (audio/transcriptions, audio/translations) utilizam modelos gpt‑4o‑transcribe, gpt‑4o‑mini‑transcribe e whisper‑1【203475075280033†screenshot】.",
+        "Geração de fala via audio/speech com modelos gpt‑4o‑mini‑tts e tts‑1‑hd; alguns modelos permitem ajustar tom da voz【203475075280033†screenshot】.",
+        "Realtime API permite streaming de entrada e saída de áudio/texto com baixa latência【371317772607374†screenshot】.",
+        "Escolha a API de acordo com a tarefa: Realtime API para latência mínima; Chat/Responses para voz com tool calling; Transcription API para transcrição/ tradução; Speech API para síntese de voz【203475075280033†screenshot】."
+      ],
+      "citations": ["203475075280033†screenshot", "371317772607374†screenshot"]
+    },
+    {
+      "id": "structured_output",
+      "title": "Saída estruturada",
+      "description": "Uso de JSON schemas para garantir respostas consistentes.",
+      "key_points": [
+        "Structured Outputs asseguram que a resposta siga um esquema JSON, fornecendo segurança de tipo e recusas explícitas【923450559028979†screenshot】.",
+        "Disponível nos modelos mais recentes (como gpt‑4o‑mini e gpt‑5); substitui o modo JSON antigo【923450559028979†screenshot】.",
+        "Pode ser combinado com function calling para integrar respostas estruturadas e chamadas de ferramentas.",
+        "Modelos antigos podem usar response_format.type 'json_object', mas sem garantia de aderência ao esquema【923450559028979†screenshot】."
+      ],
+      "citations": ["923450559028979†screenshot"]
+    },
+    {
+      "id": "function_calling",
+      "title": "Chamada de funções (tool calling)",
+      "description": "Como permitir que modelos invoquem funções definidas externamente.",
+      "key_points": [
+        "O fluxo envolve definir ferramentas, o modelo retornar um function_call, a aplicação executar a função e retornar o resultado, e o modelo concluir a resposta【433207181810686†screenshot】.",
+        "Ferramentas devem incluir 'name', 'description' e 'parameters'; use nomes claros, descrições detalhadas, exemplos e enums para estados válidos e limite o número total de funções【674780179800883†screenshot】.",
+        "Adicionar muitas funções ou descrições aumenta tokens de sistema; reduza para economizar contexto【550612228767483†screenshot】.",
+        "Ao receber uma chamada, sempre retorne uma string (JSON ou texto); lide com múltiplas chamadas se necessário【550612228767483†screenshot】.",
+        "Custom tools (GPT‑5): tools com type 'custom' permitem entrada livre (código, SQL, shell scripts); é possível anexar uma gramática (CFG) para restringir a saída【32810078296798†screenshot】. Valide a saída no servidor【985422020781110†screenshot】.",
+        "Allowed tools: parâmetro 'allowed_tools' dentro de tool_choice restringe as ferramentas que podem ser usadas, com modos 'auto' e 'required', melhorando segurança【985422020781110†screenshot】.",
+        "Preambles: instruções que induzem o modelo a explicar por que vai chamar uma ferramenta antes de fazê-lo, aumentando transparência e depuração【696157114332227†screenshot】."
+      ],
+      "citations": ["433207181810686†screenshot", "674780179800883†screenshot", "550612228767483†screenshot", "32810078296798†screenshot", "985422020781110†screenshot", "696157114332227†screenshot"]
+    },
+    {
+      "id": "gpt5_guide",
+      "title": "Guia de uso do GPT‑5",
+      "description": "Melhores práticas e parâmetros específicos do GPT‑5.",
+      "key_points": [
+        "Parâmetro text.verbosity: high para explicações longas, medium padrão, low para respostas curtas【414333462869230†screenshot】.",
+        "Parâmetro reasoning.effort: minimal para respostas rápidas, low para respostas com um pouco de raciocínio, medium/high para raciocínio detalhado【266963263909896†screenshot】.",
+        "Custom tools e allowed tools são essenciais para orquestrar chamadas e reduzir latência; use 'allowed_tools' para listar apenas as ferramentas permitidas【985422020781110†screenshot】.",
+        "Preambles instruem o modelo a explicar o motivo de usar uma ferramenta antes de invocá-la, melhorando depuração e controle【696157114332227†screenshot】.",
+        "Migração: substitua modelos antigos por equivalentes GPT‑5 conforme tabela (o3 → gpt‑5, gpt‑4.1 → gpt‑5 com raciocínio mínimo ou baixo, gpt‑4.1-mini → gpt‑5-mini, gpt‑4.1-nano → gpt‑5-nano)【250138246254966†screenshot】.",
+        "Responses API suporta chain‑of‑thought entre turnos; migrating de Chat Completions para Responses reduz tokens e latência, mas requer ajuste de formatação【250138246254966†screenshot】.",
+        "Modelos de raciocínio: retorne a cadeia de pensamento ao modelo usando previous_response_id ou incluindo-a na entrada para evitar re‑raciocínio【448547593466179†screenshot】.",
+        "Use ferramentas de otimização e guias de prompting (prompt optimizer, prompting guide) para iterar e aprimorar prompts【448547593466179†screenshot】."
+      ],
+      "citations": ["414333462869230†screenshot", "266963263909896†screenshot", "985422020781110†screenshot", "696157114332227†screenshot", "250138246254966†screenshot", "448547593466179†screenshot"]
+    }
+  ]
+}

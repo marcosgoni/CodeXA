@@ -1,0 +1,179 @@
+{
+  "keywords": [
+    "garrafa térmica inox 500ml",
+    "garrafa térmica aço inox vedação hermética",
+    "garrafa térmica portátil viagem",
+    "garrafa térmica parede dupla",
+    "garrafa térmica 12 horas quente",
+    "garrafa térmica 24 horas fria",
+    "garrafa térmica academia e escritório",
+    "garrafa térmica elegante presente",
+    "garrafa térmica com tampa alça",
+    "garrafa térmica inox alta durabilidade"
+  ],
+  "titles": [
+    "Garrafa Térmica Inox 500 ml – Bebidas Quentes 12 h, Frias 24 h",
+    "Garrafa Térmica de Aço Inox Escovado com Alça – 500 ml",
+    "Garrafa Térmica Portátil Parede Dupla – Elegância e Performance",
+    "Garrafa Inox 500 ml com Tampa Hermética – Ideal para Viagem e Academia"
+  ],
+  "bullets": [
+    "Isolamento superior: parede dupla em aço inox mantém bebidas quentes por até 12 h e frias por até 24 h.",
+    "Vedação hermética: tampa com rosca e anel de silicone evita vazamentos e conserva o sabor.",
+    "Design premium: acabamento escovado e formato ergonômico conferem elegância e firmeza ao segurar.",
+    "Tampa com alça: facilita o transporte em viagens, academia ou escritório.",
+    "Material durável: aço inoxidável 304 resistente a quedas e corrosão, livre de BPA e fácil de limpar.",
+    "Versatilidade de uso: ideal para café, chá, sucos, água e bebidas energéticas.",
+    "Acompanha escova de limpeza (sugestão): inclui escova para higienização completa da garrafa.",
+    "Garantia de satisfação: 90 dias de garantia contra defeitos de fabricação."
+  ],
+  "description": "Cansado de garrafas que deixam seu café morno ou sua água quente em poucas horas? A Garrafa Térmica Inox 500 ml foi criada para quem não abre mão de bebidas na temperatura ideal em qualquer lugar. Com parede dupla em aço inox e vedação hermética, ela mantém líquidos quentes por até 12 horas e frios por até 24 horas, permitindo que você aproveite cada gole como se tivesse acabado de preparar. Seu acabamento escovado e design elegante combinam com qualquer ambiente – do escritório à trilha no fim de semana. A tampa com alça facilita o transporte e a vedação evita vazamentos na bolsa ou mochila. Fabricada em aço inoxidável 304 livre de BPA, ela é resistente a quedas e muito fácil de limpar. Experimente a liberdade de ter sempre a bebida perfeita ao seu lado e sinta a diferença que um produto de qualidade faz no seu dia.",
+  "items_included": [
+    "Garrafa térmica 500 ml em aço inox",
+    "Tampa hermética com alça",
+    "Escova de limpeza (sugestão)"
+  ],
+  "tips": [
+    "Pré-aqueça ou pré-resfrie a garrafa com água quente ou fria antes de colocar sua bebida para melhorar o desempenho térmico.",
+    "Evite utilizar bebidas gaseificadas ou misturar líquidos muito diferentes para preservar a vedação.",
+    "Utilize a escova de limpeza inclusa para higienizar o interior e a rosca da tampa semanalmente."
+  ],
+  "faq": [
+    {
+      "question": "A garrafa possui garantia?",
+      "answer": "Sim, oferecemos 90 dias de garantia contra defeitos de fabricação. (sugestão)"
+    },
+    {
+      "question": "É possível lavar na lava-louças?",
+      "answer": "Embora o aço inox seja resistente, recomendamos lavagem manual para preservar o acabamento escovado e a vedação."
+    },
+    {
+      "question": "Cabe em suporte de copo de carro?",
+      "answer": "A garrafa possui 7 cm de diâmetro na base, compatível com a maioria dos suportes de veículos."
+    },
+    {
+      "question": "A tampa é livre de BPA?",
+      "answer": "Sim, todos os componentes plásticos são livres de BPA e seguros para uso alimentar."
+    }
+  ],
+  "scripts": {
+    "first_contact": "Olá! 😊 Posso ajudar com alguma dúvida sobre nossa Garrafa Térmica Inox 500 ml? Ela mantém suas bebidas quentes ou frias por horas e está com frete rápido!",
+    "post_sale": "Obrigado por adquirir sua Garrafa Térmica Inox! Qualquer dúvida sobre uso ou limpeza, estamos à disposição. Aproveite bebidas sempre na temperatura ideal!",
+    "cart_recovery": "Percebemos que você se interessou pela Garrafa Térmica Inox 500 ml. Tem alguma pergunta antes de finalizar? Garanta já a sua e experimente a praticidade no dia a dia."
+  },
+  "image_prompts": [
+    { "numero": 1, "tipo": "Produto com fundo branco", "descricao": "Foto frontal isolada; luz uniforme; sem textos." },
+    { "numero": 2, "tipo": "Antes e Depois", "descricao": "Comparativo problema vs. solução com o produto em uso." },
+    { "numero": 3, "tipo": "Produto em uso externo", "descricao": "Cenário lifestyle autêntico; interação positiva." },
+    { "numero": 4, "tipo": "Close em ajustes/detalhes", "descricao": "Macro de materiais/mecanismos (acabamento)." },
+    { "numero": 5, "tipo": "Kit completo", "descricao": "Todos os itens inclusos de forma clara e aspiracional." },
+    { "numero": 6, "tipo": "Benefícios em infográfico", "descricao": "3–5 bullets concisos com ícones discretos." },
+    { "numero": 7, "tipo": "Textura do material", "descricao": "Close de textura/costura com luz suave." },
+    { "numero": 8, "tipo": "Apelo emocional", "descricao": "Interação afetiva real (pessoa + produto)." },
+    { "numero": 9, "tipo": "Chamada para ação", "descricao": "Mensagem direta com selo de satisfação/garantia." },
+    { "numero": 10, "tipo": "Prova social/garantia", "descricao": "Selo/nota média + ícones de benefícios-chave." }
+  ],
+  "images": [
+    {
+      "numero": 1,
+      "type": "Produto com fundo branco",
+      "generation_command": {
+        "prompt": "Foto frontal de garrafa térmica inox 500 ml sobre fundo branco puro, produto centralizado, luz uniforme e realista, sem textos ou logotipos.",
+        "size": "2000x2000",
+        "n": 1
+      },
+      "notes": "Garantir alta fidelidade às cores e ao formato do produto."
+    },
+    {
+      "numero": 2,
+      "type": "Antes e Depois",
+      "generation_command": {
+        "prompt": "Imagem comparativa antes e depois mostrando o benefício do produto: um copo com bebida quente esfriando rapidamente versus a garrafa térmica mantendo a temperatura, layout dividido ao meio.",
+        "size": "2000x2000",
+        "n": 1
+      },
+      "notes": "Utilizar o mesmo produto para comparação; diferenciar por vapor saindo e termômetro."
+    },
+    {
+      "numero": 3,
+      "type": "Produto em uso externo",
+      "generation_command": {
+        "prompt": "Pessoa caminhando no parque segurando garrafa térmica inox 500 ml, ambiente ao ar livre com luz natural, expressão feliz, foco no produto.",
+        "size": "2000x2000",
+        "n": 1
+      },
+      "notes": "Mostrar o produto em contexto real de uso, sem mostrar rostos claramente para privacidade."
+    },
+    {
+      "numero": 4,
+      "type": "Close em ajustes/detalhes",
+      "generation_command": {
+        "prompt": "Macro detalhada da tampa hermética e da textura escovada da garrafa térmica inox, fundo neutro, luz difusa que destaca materiais.",
+        "size": "2000x2000",
+        "n": 1
+      },
+      "notes": "Enfatizar a qualidade de construção e a vedação."
+    },
+    {
+      "numero": 5,
+      "type": "Kit completo",
+      "generation_command": {
+        "prompt": "Garrafa térmica inox 500 ml, tampa com alça e escova de limpeza dispostos harmonicamente em fundo neutro, composição limpa e organizada.",
+        "size": "2000x2000",
+        "n": 1
+      },
+      "notes": "Mostrar claramente todos os itens que acompanham o produto."
+    },
+    {
+      "numero": 6,
+      "type": "Benefícios em infográfico",
+      "generation_command": {
+        "prompt": "Composição com a garrafa térmica inox à esquerda e lista de três benefícios (isolamento térmico, vedação hermética, durabilidade) em ícones coloridos à direita, design clean e moderno.",
+        "size": "2000x2000",
+        "n": 1
+      },
+      "notes": "Utilizar ícones simples e cores harmônicas; não incluir textos longos."
+    },
+    {
+      "numero": 7,
+      "type": "Textura do material",
+      "generation_command": {
+        "prompt": "Close da superfície escovada do aço inox da garrafa térmica, evidenciando textura e brilho com luz suave.",
+        "size": "2000x2000",
+        "n": 1
+      },
+      "notes": "Destacar a qualidade premium do material."
+    },
+    {
+      "numero": 8,
+      "type": "Apelo emocional",
+      "generation_command": {
+        "prompt": "Cena de família ou amigos ao ar livre compartilhando bebidas quentes usando a garrafa térmica inox 500 ml, atmosfera acolhedora e feliz, foco no produto.",
+        "size": "2000x2000",
+        "n": 1
+      },
+      "notes": "Evidenciar vínculo emocional associado ao produto."
+    },
+    {
+      "numero": 9,
+      "type": "Chamada para ação",
+      "generation_command": {
+        "prompt": "Imagem com a garrafa térmica inox e selo destacando 12 h quente e 24 h fria, acompanhado de texto curto 'Sua bebida na temperatura ideal!', design clean e chamativo.",
+        "size": "2000x2000",
+        "n": 1
+      },
+      "notes": "Focar na mensagem de benefício principal e na urgência da compra."
+    },
+    {
+      "numero": 10,
+      "type": "Prova social/garantia",
+      "generation_command": {
+        "prompt": "Garrafa térmica inox com selo de garantia de 90 dias e nota média elevada ilustrada por estrelas e ícones de benefícios-chave, fundo discreto.",
+        "size": "2000x2000",
+        "n": 1
+      },
+      "notes": "Reforçar confiança e segurança na compra."
+    }
+  ],
+  "notes": "O item 'escova de limpeza' e a garantia de 90 dias foram sugeridos como diferenciais adicionais, pois não estavam presentes na descrição original. Caso não façam parte do produto real, revise antes de publicar."
+}

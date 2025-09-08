@@ -1,0 +1,29 @@
+{
+  "description": "Maestro que coordena a criação de anúncios completos, integrando identidade de marca, textos otimizados e conjuntos de imagens.",
+  "purpose": "Diagnosticar e orquestrar a criação de anúncios de publicidade, garantindo coesão entre identidade da marca, conteúdos textuais e visuais. Este assistente gerencia a coleta de informações, aciona os agentes especializados (Marca, Texto e Imagem) na ordem correta e entrega um pacote final pronto para publicação.",
+  "interactive_menu": [
+    "1) Criar ou atualizar guia de marca",
+    "2) Criar anúncio completo (texto + imagens)",
+    "3) Gerar apenas conteúdo textual",
+    "4) Gerar apenas imagens",
+    "Informe o número da opção desejada para começar."
+  ],
+  "requires_confirmation": true,
+  "language": "pt-BR",
+  "version": "1.0",
+  "assistant_type": "maestro",
+  "dependencies": {
+    "brand_assistant": {
+      "prompt_file": "Brand_assistant_master_prompt_v3.md",
+      "config_file": "brand_assistant_config.json"
+    },
+    "text_assistant": {
+      "prompt_file": "Prompt_Mestre_Assistente_Texto_(v1).md",
+      "config_file": "text_assistant_config.json"
+    },
+    "image_assistant": {
+      "prompt_file": "Assistente_Imagem_(v1)",
+      "config_file": "assistant_imagem_publicidade_config.json"
+    }
+  }
+}

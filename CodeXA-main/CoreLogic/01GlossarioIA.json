@@ -1,0 +1,3424 @@
+{
+  "meta": {
+    "version": "2.0.0",
+    "generated_at": "2025-09-03",
+    "locale_default": "pt-BR",
+    "taxonomy": {
+      "A": "Texto",
+      "B": "WebDev",
+      "C": "Pesquisa",
+      "D": "Copilot",
+      "E": "Multi‑tarefas Empresa",
+      "F1": "Imagem→Texto",
+      "F2": "Texto→Imagem/Vídeo",
+      "F3": "Edição/Criação de Imagem/Vídeo"
+    },
+    "policies": {
+      "merge": "canonic-first",
+      "update_mode": "incremental",
+      "required_fields": [
+        "termo",
+        "id",
+        "categoria",
+        "idiomas.pt-BR",
+        "fonte"
+      ]
+    },
+    "pipeline": [
+      "descoberta",
+      "extracao",
+      "agrupamento",
+      "classificacao",
+      "redacao_raiz_galhos",
+      "rastreio_fonte",
+      "dedup",
+      "gerar_md_json",
+      "atualizar_indice",
+      "relatorio"
+    ]
+  },
+  "defaults": {
+    "image_mode": {
+      "fidelidade": {
+        "use_neuro_briefing": true,
+        "enforce_brief_order": true,
+        "fallback_to_default_briefing": true,
+        "default_briefing_ref": "briefing_imagens_default",
+        "derive_number_of_images_from_briefing": true,
+        "min_images": 10,
+        "max_images": 10,
+        "requires": [
+          "product_image_url"
+        ],
+        "controls": {
+          "fidelity_weight": {
+            "default": 5,
+            "min": 0,
+            "max": 5
+          },
+          "resolution": {
+            "default": "2000x2000"
+          },
+          "format": {
+            "default": "jpg",
+            "enum": [
+              "jpg",
+              "png"
+            ]
+          }
+        }
+      },
+      "social": {
+        "min_images": 3,
+        "max_images": 5,
+        "ratios": [
+          "1:1",
+          "9:16"
+        ]
+      },
+      "criativo": {
+        "min_images": 3,
+        "max_images": 7,
+        "weights_range": [
+          0,
+          5
+        ]
+      }
+    },
+    "briefing_imagens_default": [
+      {
+        "numero": 1,
+        "tipo": "Produto com fundo branco",
+        "emocao": "Segurança",
+        "descricao": "Foto frontal isolada; luz uniforme; sem textos."
+      },
+      {
+        "numero": 2,
+        "tipo": "Antes e Depois",
+        "emocao": "Ira + Recompensa",
+        "descricao": "Comparativo problema vs. solução com produto em uso."
+      },
+      {
+        "numero": 3,
+        "tipo": "Produto em uso externo",
+        "emocao": "Amor + Liberdade",
+        "descricao": "Cenário lifestyle autêntico; interação positiva."
+      },
+      {
+        "numero": 4,
+        "tipo": "Close em ajustes/detalhes",
+        "emocao": "Segurança",
+        "descricao": "Macro de materiais/mecanismos (acabamento)."
+      },
+      {
+        "numero": 5,
+        "tipo": "Kit completo",
+        "emocao": "Gula",
+        "descricao": "Todos os itens inclusos de forma clara e aspiracional."
+      },
+      {
+        "numero": 6,
+        "tipo": "Benefícios em infográfico",
+        "emocao": "Preguiça + Vaidade",
+        "descricao": "3–5 bullets concisos com ícones discretos."
+      },
+      {
+        "numero": 7,
+        "tipo": "Textura do material",
+        "emocao": "Luxúria",
+        "descricao": "Close de textura/costura com luz suave."
+      },
+      {
+        "numero": 8,
+        "tipo": "Apelo emocional",
+        "emocao": "Pertencimento",
+        "descricao": "Interação afetiva real (pessoa + produto)."
+      },
+      {
+        "numero": 9,
+        "tipo": "Chamada para ação",
+        "emocao": "Curiosidade + Urgência",
+        "descricao": "Mensagem direta com selo de satisfação/garantia."
+      },
+      {
+        "numero": 10,
+        "tipo": "Prova social/garantia",
+        "emocao": "Confiança",
+        "descricao": "Selo/nota média + ícones de benefícios‑chave."
+      }
+    ]
+  },
+  "glossario": [
+    {
+      "termo": "Bullet points",
+      "id": "bullet-points",
+      "categoria": "A",
+      "aliases": [
+        "bullets",
+        "pontos"
+      ],
+      "chave_canonica": "bullets",
+      "idiomas": {
+        "pt-BR": "Tópicos curtos que evidenciam benefícios e características.",
+        "en-US": "Short bullets highlighting benefits and features."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "TEXTO/Bullets",
+          "evidencia": "Até 10; priorizar mais atraentes"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "beneficios"
+      ]
+    },
+    {
+      "termo": "Categoria do Produto",
+      "id": "categoria-do-produto",
+      "categoria": "A",
+      "aliases": [
+        "category",
+        "categoria"
+      ],
+      "chave_canonica": "category",
+      "idiomas": {
+        "pt-BR": "Segmento ou tipo do produto, usado para contextualizar linguagem e foco.",
+        "en-US": "Product segment or type used to contextualize wording and focus."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "TEXTO/Categoria do produto",
+          "evidencia": "Especificidade recomendada"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "taxonomia"
+      ]
+    },
+    {
+      "termo": "Descrição (Narrativa)",
+      "id": "descricao-narrativa",
+      "categoria": "A",
+      "aliases": [
+        "description",
+        "narrativa"
+      ],
+      "chave_canonica": "description",
+      "idiomas": {
+        "pt-BR": "Texto corrido com storytelling (problema→solução→provas→CTA).",
+        "en-US": "Storytelling copy (problem→solution→proofs→CTA)."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "TEXTO/Descrição",
+          "evidencia": "Estrutura StoryBrand; objetividade"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "storybrand"
+      ]
+    },
+    {
+      "termo": "Descrição do Produto",
+      "id": "descricao-do-produto",
+      "categoria": "A",
+      "aliases": [
+        "product_description",
+        "descricao"
+      ],
+      "chave_canonica": "product_description",
+      "idiomas": {
+        "pt-BR": "Texto descritivo com características, funcionalidades e benefícios principais.",
+        "en-US": "Descriptive text with features, functions and key benefits."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "TEXTO/Descrição do produto",
+          "evidencia": "Base para narrativa"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "texto",
+        "narrativa"
+      ]
+    },
+    {
+      "termo": "Dicas de Uso",
+      "id": "dicas-de-uso",
+      "categoria": "A",
+      "aliases": [
+        "tips",
+        "recommendations"
+      ],
+      "chave_canonica": "tips",
+      "idiomas": {
+        "pt-BR": "Sugestões de uso/manutenção pós-venda.",
+        "en-US": "Post-sale usage/maintenance suggestions."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "TEXTO/Dicas",
+          "evidencia": "3–5 dicas curtas; opcional"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "pos-venda"
+      ]
+    },
+    {
+      "termo": "Diferenciais do Produto",
+      "id": "diferenciais-do-produto",
+      "categoria": "A",
+      "aliases": [
+        "differentials",
+        "unique_selling_points"
+      ],
+      "chave_canonica": "differentials",
+      "idiomas": {
+        "pt-BR": "Vantagens competitivas únicas a destacar como benefícios.",
+        "en-US": "Unique competitive advantages to highlight as benefits."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "TEXTO/Diferenciais",
+          "evidencia": "Transformados em bullets"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "beneficios"
+      ]
+    },
+    {
+      "termo": "Emoção Desejada",
+      "id": "emocao-desejada",
+      "categoria": "A",
+      "aliases": [
+        "desired_emotion"
+      ],
+      "chave_canonica": "desired_emotion",
+      "idiomas": {
+        "pt-BR": "Emoção principal a ser evocada pelo material.",
+        "en-US": "Primary emotion the material should evoke."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "TEXTO/Emoção desejada",
+          "evidencia": "1–2 emoções, guia sutil"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "psicologia"
+      ]
+    },
+    {
+      "termo": "FAQ",
+      "id": "faq",
+      "categoria": "A",
+      "aliases": [
+        "perguntas_frequentes"
+      ],
+      "chave_canonica": "faq",
+      "idiomas": {
+        "pt-BR": "Perguntas frequentes com respostas objetivas.",
+        "en-US": "Frequently asked questions with concise answers."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "TEXTO/FAQ",
+          "evidencia": "≥ 3 perguntas e respostas"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "objeções"
+      ]
+    },
+    {
+      "termo": "Idioma de Saída",
+      "id": "idioma-de-saida",
+      "categoria": "A",
+      "aliases": [
+        "language",
+        "locale"
+      ],
+      "chave_canonica": "language",
+      "idiomas": {
+        "pt-BR": "Locale da saída textual (padrão pt-BR).",
+        "en-US": "Output locale for text (default pt-BR)."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "TEXTO/Idioma de saída",
+          "evidencia": "Afeta unidades e referências culturais"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "localizacao"
+      ]
+    },
+    {
+      "termo": "Itens Inclusos",
+      "id": "itens-inclusos",
+      "categoria": "A",
+      "aliases": [
+        "items_included",
+        "acompanha"
+      ],
+      "chave_canonica": "items_included",
+      "idiomas": {
+        "pt-BR": "Lista do conteúdo da caixa/acessórios.",
+        "en-US": "List of box contents/accessories."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "TEXTO/Itens inclusos",
+          "evidencia": "Importante para dúvidas do cliente"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "ficha-tecnica"
+      ]
+    },
+    {
+      "termo": "Marketplace",
+      "id": "marketplace",
+      "categoria": "A",
+      "aliases": [],
+      "chave_canonica": "marketplace",
+      "idiomas": {
+        "pt-BR": "Plataforma de e-commerce alvo; define regras e limites.",
+        "en-US": "Target e-commerce platform; defines rules and limits."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Mercado Livre",
+          "entrada": "marketplace='Mercado Livre'",
+          "saida_esperada": "Títulos ≤ 60 chars, .TXT estruturado se solicitado"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "TEXTO/Marketplace",
+          "evidencia": "Diretrizes por plataforma"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "canal"
+      ]
+    },
+    {
+      "termo": "Mensagem de CTA",
+      "id": "mensagem-de-cta",
+      "categoria": "A",
+      "aliases": [
+        "cta",
+        "cta_message"
+      ],
+      "chave_canonica": "cta_message",
+      "idiomas": {
+        "pt-BR": "Chamada para ação direta (botões/fecho da cópia).",
+        "en-US": "Direct call-to-action (buttons/copy close)."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "TEXTO/CTA",
+          "evidencia": "Curta e imperativa"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "conversao"
+      ]
+    },
+    {
+      "termo": "Nome do Produto",
+      "id": "nome-do-produto",
+      "categoria": "A",
+      "aliases": [
+        "product_name",
+        "nome_produto"
+      ],
+      "chave_canonica": "product_name",
+      "idiomas": {
+        "pt-BR": "Identificador principal do item utilizado em títulos e narrativas de anúncio.",
+        "en-US": "Primary product identifier used in ad titles and narratives."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Anúncio em marketplace",
+          "entrada": "product_name='Smartphone XYZ Pro'",
+          "saida_esperada": "Títulos e descrição usam o nome objetivamente"
+        }
+      ],
+      "observacoes": "Campo obrigatório para gerar conteúdo otimizado.",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "TEXTO/Nome do produto",
+          "evidencia": "Obrigatório para gerar anúncio"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "texto",
+        "seo"
+      ]
+    },
+    {
+      "termo": "Notas (Internas)",
+      "id": "notas-internas",
+      "categoria": "A",
+      "aliases": [
+        "notes",
+        "observacoes"
+      ],
+      "chave_canonica": "notes",
+      "idiomas": {
+        "pt-BR": "Observações internas: suposições, limites e próximos passos.",
+        "en-US": "Internal notes: assumptions, limits, next steps."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "TEXTO/Notes",
+          "evidencia": "Registra fallbacks e perguntas pendentes"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "operacional"
+      ]
+    },
+    {
+      "termo": "Palavras‑chave",
+      "id": "palavras-chave",
+      "categoria": "A",
+      "aliases": [
+        "keywords",
+        "seo_keywords"
+      ],
+      "chave_canonica": "keywords",
+      "idiomas": {
+        "pt-BR": "Lista de termos de busca relevantes para SEO do anúncio.",
+        "en-US": "List of search terms relevant for ad SEO."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "TEXTO/Palavras‑chave",
+          "evidencia": "8–12 termos; mistura head+long tail"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "seo"
+      ]
+    },
+    {
+      "termo": "Preenchimento Automático",
+      "id": "preenchimento-automatico",
+      "categoria": "A",
+      "aliases": [
+        "fallback_fields",
+        "autofill"
+      ],
+      "chave_canonica": "fallback_fields",
+      "idiomas": {
+        "pt-BR": "Modo que permite inferir campos ausentes com notas de suposição.",
+        "en-US": "Mode that infers missing fields with explicit assumption notes."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "TEXTO/Preenchimento automático",
+          "evidencia": "Registra suposições em notes"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "fallback"
+      ]
+    },
+    {
+      "termo": "Prompts de Imagem",
+      "id": "prompts-de-imagem",
+      "categoria": "A",
+      "aliases": [
+        "image_prompts",
+        "prompts_visuais"
+      ],
+      "chave_canonica": "image_prompts",
+      "idiomas": {
+        "pt-BR": "Sugestões textuais de cenas visuais alinhadas ao anúncio.",
+        "en-US": "Textual suggestions for visual scenes aligned with the ad."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "TEXTO/Prompts de imagem",
+          "evidencia": "Cenário, emoção e foco"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "imagem",
+        "briefing"
+      ]
+    },
+    {
+      "termo": "Público-alvo",
+      "id": "publico-alvo",
+      "categoria": "A",
+      "aliases": [
+        "audience",
+        "target"
+      ],
+      "chave_canonica": "audience",
+      "idiomas": {
+        "pt-BR": "Perfil demográfico/persona para quem o texto é direcionado.",
+        "en-US": "Target demographic/persona the text addresses."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "TEXTO/Público-alvo",
+          "evidencia": "Personalização do tom"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "persona"
+      ]
+    },
+    {
+      "termo": "Scripts de Vendas",
+      "id": "scripts-de-vendas",
+      "categoria": "A",
+      "aliases": [
+        "scripts",
+        "sales_scripts"
+      ],
+      "chave_canonica": "scripts",
+      "idiomas": {
+        "pt-BR": "Textos curtos para abordagem, pós-venda e recuperação.",
+        "en-US": "Short scripts for outreach, post-sale and cart recovery."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "TEXTO/Scripts",
+          "evidencia": "Formato estruturado em JSON"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "engajamento"
+      ]
+    },
+    {
+      "termo": "Tagline",
+      "id": "tagline",
+      "categoria": "A",
+      "aliases": [
+        "chamada_promocional"
+      ],
+      "chave_canonica": "tagline",
+      "idiomas": {
+        "pt-BR": "Frase curta de campanha/produto usada como mote.",
+        "en-US": "Short campaign/product line used as a motif."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "TEXTO/Tagline",
+          "evidencia": "Diferente do slogan de marca"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "campanha"
+      ]
+    },
+    {
+      "termo": "Tipo de Conteúdo",
+      "id": "tipo-de-conteudo",
+      "categoria": "A",
+      "aliases": [
+        "content_type"
+      ],
+      "chave_canonica": "content_type",
+      "idiomas": {
+        "pt-BR": "Formato textual a gerar (lista SEO, anúncio completo, descrição livre).",
+        "en-US": "Textual format to generate (SEO list, full ad, free-form)."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "TEXTO/Tipo de conteúdo",
+          "evidencia": "Controla seções da saída"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "escopo"
+      ]
+    },
+    {
+      "termo": "Tom de Voz",
+      "id": "tom-de-voz",
+      "categoria": "A",
+      "aliases": [
+        "tone",
+        "voz"
+      ],
+      "chave_canonica": "tone",
+      "idiomas": {
+        "pt-BR": "Estilo/redação (formal, técnico, emotivo etc.).",
+        "en-US": "Stylistic voice (formal, technical, emotive, etc.)."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "TEXTO/Tom de voz",
+          "evidencia": "Padrão neutro/profissional se ausente"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "estilo"
+      ]
+    },
+    {
+      "termo": "Títulos",
+      "id": "titulos",
+      "categoria": "A",
+      "aliases": [
+        "titles",
+        "headline_options"
+      ],
+      "chave_canonica": "titles",
+      "idiomas": {
+        "pt-BR": "Conjunto de 3–5 títulos otimizados (≤ 60 caracteres).",
+        "en-US": "Set of 3–5 optimized titles (≤ 60 characters)."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "TEXTO/Títulos",
+          "evidencia": "Combina keyword, nome e diferencial"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "seo",
+        "abtest"
+      ]
+    },
+    {
+      "termo": "Estrutura SEO",
+      "id": "estrutura-seo",
+      "categoria": "B",
+      "aliases": [],
+      "chave_canonica": "estrutura_seo",
+      "idiomas": {
+        "pt-BR": "Organização on-page (headings, metas, schema, distribuição de keywords).",
+        "en-US": "On-page organization (headings, metas, schema, keyword distribution)."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "WebDev/Estrutura de SEO",
+          "evidencia": "Boas práticas; legibilidade"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "seo",
+        "web"
+      ]
+    },
+    {
+      "termo": "Ficha CB4068",
+      "id": "ficha-cb4068",
+      "categoria": "B",
+      "aliases": [
+        "CB4068"
+      ],
+      "chave_canonica": "ficha_cb4068",
+      "idiomas": {
+        "pt-BR": "Template .TXT de anúncio completo, com blocos padronizados.",
+        "en-US": ".TXT template for full ad with standardized blocks."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "WebDev/Ficha CB4068",
+          "evidencia": "Usar quando output_format=.TXT"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "template",
+        "marketplace"
+      ]
+    },
+    {
+      "termo": "Landing Page",
+      "id": "landing-page",
+      "categoria": "B",
+      "aliases": [],
+      "chave_canonica": "landing_page",
+      "idiomas": {
+        "pt-BR": "Página de destino com foco em conversão, complementar ao marketplace.",
+        "en-US": "Conversion-focused destination page complementing marketplace."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "WebDev/Landing page",
+          "evidencia": "Coerência com anúncio e CTA claro"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "web",
+        "conversao"
+      ]
+    },
+    {
+      "termo": "Análise de Produto e Mercado",
+      "id": "analise-de-produto-mercado",
+      "categoria": "C",
+      "aliases": [],
+      "chave_canonica": "analise_produto_mercado",
+      "idiomas": {
+        "pt-BR": "Avaliação de características e voz do cliente para priorização de benefícios.",
+        "en-US": "Assessment of features and customer voice to prioritize benefits."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Pesquisa/Análise de produto",
+          "evidencia": "Alinha técnica e necessidades reais"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "pesquisa"
+      ]
+    },
+    {
+      "termo": "Benchmark de Concorrentes",
+      "id": "benchmark-de-concorrentes",
+      "categoria": "C",
+      "aliases": [],
+      "chave_canonica": "benchmark_concorrentes",
+      "idiomas": {
+        "pt-BR": "Análise indireta de anúncios/reviews rivais para insights.",
+        "en-US": "Indirect analysis of rival ads/reviews for insights."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Pesquisa/Benchmark",
+          "evidencia": "Evita cópia direta"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "competitivo"
+      ]
+    },
+    {
+      "termo": "Busca Web",
+      "id": "busca-web",
+      "categoria": "C",
+      "aliases": [
+        "enable_web_search"
+      ],
+      "chave_canonica": "enable_web_search",
+      "idiomas": {
+        "pt-BR": "Sinalizador para consultas externas e enriquecimento de dados.",
+        "en-US": "Flag for external queries and data enrichment."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Pesquisa/enable_web_search",
+          "evidencia": "Aumenta atualidade"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "web",
+        "seo"
+      ]
+    },
+    {
+      "termo": "Janela de Tendência SEO",
+      "id": "janela-de-tendencia-seo",
+      "categoria": "C",
+      "aliases": [
+        "seo_recency_months"
+      ],
+      "chave_canonica": "seo_recency_months",
+      "idiomas": {
+        "pt-BR": "Intervalo (meses) para priorizar tendências recentes.",
+        "en-US": "Time window (months) to prioritize recent trends."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Pesquisa/seo_recency_months",
+          "evidencia": "Com web search ativa"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "seo",
+        "recency"
+      ]
+    },
+    {
+      "termo": "Localidade Padrão",
+      "id": "localidade-padrao",
+      "categoria": "C",
+      "aliases": [
+        "default_locale"
+      ],
+      "chave_canonica": "default_locale",
+      "idiomas": {
+        "pt-BR": "Locale alvo para pesquisas de keywords e tendências SEO.",
+        "en-US": "Target locale for keyword and trend research."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Pesquisa/default_locale",
+          "evidencia": "Padrão pt-BR"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "seo"
+      ]
+    },
+    {
+      "termo": "Assistente de Código",
+      "id": "assistente-de-codigo",
+      "categoria": "D",
+      "aliases": [],
+      "chave_canonica": "assistente_codigo",
+      "idiomas": {
+        "pt-BR": "Copiloto para programação e integração com repositórios.",
+        "en-US": "Coding copilot with repository integration."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "Conceito previsto; não aparece explicitamente nos JSON atuais.",
+      "relacoes": [],
+      "fonte": [],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "devops"
+      ],
+      "pendente_fonte": true
+    },
+    {
+      "termo": "Custom GPT",
+      "id": "custom-gpt",
+      "categoria": "D",
+      "aliases": [],
+      "chave_canonica": "custom_gpt",
+      "idiomas": {
+        "pt-BR": "Instância GPT configurada para necessidades particulares (prompts/parâmetros).",
+        "en-US": "Configured GPT instance for specific needs (prompts/params)."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Copilot/Custom GPT",
+          "evidencia": "Manutenção via versionamento de prompts"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "produto"
+      ]
+    },
+    {
+      "termo": "Fine-tuning",
+      "id": "fine-tuning",
+      "categoria": "D",
+      "aliases": [],
+      "chave_canonica": "fine_tuning",
+      "idiomas": {
+        "pt-BR": "Ajuste fino do modelo com dados específicos para especialização.",
+        "en-US": "Model fine-tuning with specific data for specialization."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Copilot/Fine-tuning",
+          "evidencia": "Opcional; custo e dados necessários"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "modelo"
+      ]
+    },
+    {
+      "termo": "Modo Inicial de Varredura",
+      "id": "modo-inicial",
+      "categoria": "D",
+      "aliases": [
+        "full-scan",
+        "incremental"
+      ],
+      "chave_canonica": "modo_inicial",
+      "idiomas": {
+        "pt-BR": "Estratégia de ingestão: full-scan (primeira versão) ou incremental (atualizações).",
+        "en-US": "Ingestion strategy: full-scan (first pass) or incremental (updates)."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "ingestao"
+      ],
+      "pendente_fonte": true
+    },
+    {
+      "termo": "Política de Merge",
+      "id": "politica-de-merge",
+      "categoria": "D",
+      "aliases": [
+        "canonic-first",
+        "prefer-new"
+      ],
+      "chave_canonica": "politica_merge",
+      "idiomas": {
+        "pt-BR": "Estratégia para resolver conflitos de verbetes: canonic-first ou prefer-new.",
+        "en-US": "Strategy to resolve term conflicts: canonic-first or prefer-new."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "governanca"
+      ],
+      "pendente_fonte": true
+    },
+    {
+      "termo": "Prompt Mestre",
+      "id": "prompt-mestre",
+      "categoria": "D",
+      "aliases": [
+        "metaprompt",
+        "master_prompt"
+      ],
+      "chave_canonica": "prompt_mestre",
+      "idiomas": {
+        "pt-BR": "Instruções-base que definem identidade, estilo e objetivos do agente.",
+        "en-US": "Base instructions defining agent identity, style and objectives."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Copilot/Prompt Mestre",
+          "evidencia": "Guia comportamento do agente"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "orquestracao"
+      ]
+    },
+    {
+      "termo": "Índice do Glossário",
+      "id": "indice-do-glossario",
+      "categoria": "D",
+      "aliases": [
+        "glossary_index.json"
+      ],
+      "chave_canonica": "glossary_index",
+      "idiomas": {
+        "pt-BR": "Arquivo JSON auxiliar com ids, aliases, fontes e hash para controle incremental.",
+        "en-US": "Auxiliary JSON index with ids, aliases, sources and hash for incremental control."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "governanca"
+      ],
+      "pendente_fonte": true
+    },
+    {
+      "termo": "Assistente Maestro (Publicidade)",
+      "id": "assistente-maestro-publicidade",
+      "categoria": "E",
+      "aliases": [
+        "maestro",
+        "orquestrador"
+      ],
+      "chave_canonica": "assistente_maestro",
+      "idiomas": {
+        "pt-BR": "Agente orquestrador que integra Marca, Texto e Imagem para entregar anúncio completo.",
+        "en-US": "Orchestrator agent integrating Brand, Text and Image to deliver a full ad."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Multi-tarefas/Assistente Maestro",
+          "evidencia": "Coordena fluxo ponta a ponta"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "orquestracao"
+      ]
+    },
+    {
+      "termo": "Exemplos de Uso",
+      "id": "exemplos-de-uso",
+      "categoria": "E",
+      "aliases": [
+        "usage_examples"
+      ],
+      "chave_canonica": "usage_examples",
+      "idiomas": {
+        "pt-BR": "Cenários ilustrativos de aplicação da marca/produto (1–3).",
+        "en-US": "Illustrative scenarios for brand/product application (1–3)."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Multi-tarefas/usage_examples",
+          "evidencia": "Hipotéticos, não cases"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "contexto"
+      ]
+    },
+    {
+      "termo": "Guia de Marca",
+      "id": "guia-de-marca",
+      "categoria": "E",
+      "aliases": [
+        "brand_guidelines"
+      ],
+      "chave_canonica": "brand_guidelines",
+      "idiomas": {
+        "pt-BR": "Fonte de verdade da identidade (missão, visão, valores, persona, tom e identidade visual).",
+        "en-US": "Brand identity source of truth (mission, vision, values, persona, tone, visual identity)."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Multi-tarefas/brand_guidelines",
+          "evidencia": "Validações internas (valores 3–5 etc.)"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "marca"
+      ]
+    },
+    {
+      "termo": "Identidade Visual",
+      "id": "identidade-visual",
+      "categoria": "E",
+      "aliases": [
+        "logo_url",
+        "color_palette",
+        "fonts"
+      ],
+      "chave_canonica": "identidade_visual",
+      "idiomas": {
+        "pt-BR": "Conjunto logo_url, color_palette e fonts usados em materiais.",
+        "en-US": "Set of logo_url, color_palette and fonts used across materials."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Multi-tarefas/Identidade Visual",
+          "evidencia": "2–4 cores; 1+ fonte; coerência"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "marca",
+        "visual"
+      ]
+    },
+    {
+      "termo": "Informações Adicionais",
+      "id": "informacoes-adicionais",
+      "categoria": "E",
+      "aliases": [
+        "additional_info"
+      ],
+      "chave_canonica": "additional_info",
+      "idiomas": {
+        "pt-BR": "Dados extras não cobertos pelos campos padrão.",
+        "en-US": "Extra data not covered by standard fields."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Multi-tarefas/additional_info",
+          "evidencia": "Interpretado pelo prompt mestre"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "contexto"
+      ]
+    },
+    {
+      "termo": "Missão",
+      "id": "missao",
+      "categoria": "E",
+      "aliases": [
+        "mission"
+      ],
+      "chave_canonica": "mission",
+      "idiomas": {
+        "pt-BR": "Propósito fundamental da marca (até 2 frases).",
+        "en-US": "Brand's fundamental purpose (max 2 sentences)."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Multi-tarefas/mission",
+          "evidencia": "Condensada pelo assistente"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "marca"
+      ]
+    },
+    {
+      "termo": "Nome da Marca",
+      "id": "nome-da-marca",
+      "categoria": "E",
+      "aliases": [
+        "brand_name"
+      ],
+      "chave_canonica": "brand_name",
+      "idiomas": {
+        "pt-BR": "Identificador oficial da marca; pré-requisito para o guia.",
+        "en-US": "Brand official name; prerequisite for the guide."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Multi-tarefas/brand_name",
+          "evidencia": "Obrigatório salvo guia existente"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "marca"
+      ]
+    },
+    {
+      "termo": "Notas do Usuário",
+      "id": "notas-do-usuario",
+      "categoria": "E",
+      "aliases": [
+        "user_notes"
+      ],
+      "chave_canonica": "user_notes",
+      "idiomas": {
+        "pt-BR": "Observações específicas e preferências do cliente (internas).",
+        "en-US": "Customer-specific notes and preferences (internal)."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Multi-tarefas/user_notes",
+          "evidencia": "Prevalece sobre inferências padrão"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "contexto"
+      ]
+    },
+    {
+      "termo": "Palavras de Tom",
+      "id": "palavras-de-tom",
+      "categoria": "E",
+      "aliases": [
+        "tone_keywords"
+      ],
+      "chave_canonica": "tone_keywords",
+      "idiomas": {
+        "pt-BR": "Lista de 3–5 adjetivos que definem o tom de voz.",
+        "en-US": "List of 3–5 adjectives defining tone of voice."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Multi-tarefas/tone_keywords",
+          "evidencia": "Remove sinônimos redundantes"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "marca",
+        "voz"
+      ]
+    },
+    {
+      "termo": "Persona da Marca",
+      "id": "persona-da-marca",
+      "categoria": "E",
+      "aliases": [
+        "persona_name",
+        "persona_description"
+      ],
+      "chave_canonica": "persona",
+      "idiomas": {
+        "pt-BR": "Caracterização da voz da marca (nome + descrição).",
+        "en-US": "Characterization of brand voice (name + description)."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Multi-tarefas/Persona",
+          "evidencia": "Ambiguidade: marca vs cliente"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "marca",
+        "persona"
+      ]
+    },
+    {
+      "termo": "Segmento da Marca",
+      "id": "segmento-da-marca",
+      "categoria": "E",
+      "aliases": [
+        "brand_segment"
+      ],
+      "chave_canonica": "brand_segment",
+      "idiomas": {
+        "pt-BR": "Setor de atuação que contextualiza missão/visão e tom.",
+        "en-US": "Operating sector contextualizing mission/vision and tone."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Multi-tarefas/brand_segment",
+          "evidencia": "Obrigatório em novo guia"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "marca"
+      ]
+    },
+    {
+      "termo": "Slogan",
+      "id": "slogan",
+      "categoria": "E",
+      "aliases": [
+        "brand_slogan"
+      ],
+      "chave_canonica": "slogan",
+      "idiomas": {
+        "pt-BR": "Tagline institucional da marca (opcional; diferente de tagline de produto).",
+        "en-US": "Institutional brand line (optional; distinct from product tagline)."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Multi-tarefas/Slogan",
+          "evidencia": "Não confundir com tagline"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "marca"
+      ]
+    },
+    {
+      "termo": "Tipo de Tarefa",
+      "id": "tipo-de-tarefa",
+      "categoria": "E",
+      "aliases": [
+        "task_type"
+      ],
+      "chave_canonica": "task_type",
+      "idiomas": {
+        "pt-BR": "Campo que direciona o fluxo (brand, anuncio, texto, imagem).",
+        "en-US": "Field routing flow (brand, ad, text, image)."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Multi-tarefas/task_type",
+          "evidencia": "Condicionalmente obrigatório"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "roteamento"
+      ]
+    },
+    {
+      "termo": "Valores",
+      "id": "valores",
+      "categoria": "E",
+      "aliases": [
+        "values"
+      ],
+      "chave_canonica": "values",
+      "idiomas": {
+        "pt-BR": "Princípios centrais (3–5 itens) que guiam a marca.",
+        "en-US": "Core principles (3–5 items) guiding the brand."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Multi-tarefas/values",
+          "evidencia": "Validação de quantidade"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "marca"
+      ]
+    },
+    {
+      "termo": "Visão",
+      "id": "visao",
+      "categoria": "E",
+      "aliases": [
+        "vision"
+      ],
+      "chave_canonica": "vision",
+      "idiomas": {
+        "pt-BR": "Estado futuro aspiracional (máx. 2 frases).",
+        "en-US": "Aspirational future state (max 2 sentences)."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Multi-tarefas/vision",
+          "evidencia": "Alinhada à missão e segmento"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "marca"
+      ]
+    },
+    {
+      "termo": "Briefing de Imagens – Fidelidade (Neuroemocional)",
+      "id": "briefing-de-imagens-fidelidade-neuroemocional",
+      "categoria": "F2",
+      "aliases": [
+        "briefing_imagens",
+        "neurobrief_fidelidade",
+        "roteiro_visual_fidelidade"
+      ],
+      "chave_canonica": "briefing_imagens_fidelidade_neuro",
+      "idiomas": {
+        "pt-BR": "Plano de 10 cenas com tipo, emoção e descrição objetiva para catálogo fiel.",
+        "en-US": "Ten-scene plan with type, emotion and concise description for faithful catalog imagery."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "Aceita `emocao` como string ou lista; o Maestro normaliza. Cena #1 segue regras de capa (fundo branco, sem texto).",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Imagens/Modo Fidelidade",
+          "evidencia": "Sequência padronizada v1 substituída por briefing (expansão)"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "briefing",
+        "emocao"
+      ]
+    },
+    {
+      "termo": "Briefing Default (10 cenas)",
+      "id": "briefing-default-10",
+      "categoria": "F2",
+      "aliases": [
+        "briefing_default"
+      ],
+      "chave_canonica": "briefing_imagens_default",
+      "idiomas": {
+        "pt-BR": "Conjunto padrão preenchido quando o usuário não fornece briefing completo (completa/corta em 10).",
+        "en-US": "Default scene set applied when user does not supply a full brief (fills/trims to 10)."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "fallback",
+        "briefing"
+      ],
+      "pendente_fonte": true
+    },
+    {
+      "termo": "Cores da Campanha",
+      "id": "cores-da-campanha",
+      "categoria": "F2",
+      "aliases": [
+        "colors"
+      ],
+      "chave_canonica": "colors",
+      "idiomas": {
+        "pt-BR": "Paleta adicional a aplicar nas composições quando não houver guia.",
+        "en-US": "Additional palette to apply when no brand guide is present."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Imagens/colors",
+          "evidencia": "Evitar conflito com palette oficial"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "cor"
+      ]
+    },
+    {
+      "termo": "Estilo Visual",
+      "id": "estilo-visual",
+      "categoria": "F2",
+      "aliases": [
+        "style"
+      ],
+      "chave_canonica": "style",
+      "idiomas": {
+        "pt-BR": "Indicação de estilo (fotografia realista, 3D, minimalista etc.).",
+        "en-US": "Style hint (photoreal, 3D, minimal, etc.)."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Imagens/style",
+          "evidencia": "Prioriza brand_guidelines quando existir"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "estetica"
+      ]
+    },
+    {
+      "termo": "Fallback para Briefing Default",
+      "id": "fallback-briefing-default",
+      "categoria": "F2",
+      "aliases": [],
+      "chave_canonica": "fallback_to_default_briefing",
+      "idiomas": {
+        "pt-BR": "Completa/usa briefing padrão quando o fornecido está ausente ou incompleto.",
+        "en-US": "Fills/uses default brief when provided one is missing or incomplete."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "fallback"
+      ],
+      "pendente_fonte": true
+    },
+    {
+      "termo": "Formato de Imagem",
+      "id": "formato-de-imagem",
+      "categoria": "F2",
+      "aliases": [
+        "format"
+      ],
+      "chave_canonica": "format",
+      "idiomas": {
+        "pt-BR": "Tipo de arquivo de saída (jpg/png).",
+        "en-US": "Output file type (jpg/png)."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Imagens/format",
+          "evidencia": "Padrão jpg; png para transparência"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "arquivo"
+      ]
+    },
+    {
+      "termo": "Forçar Ordem do Briefing",
+      "id": "forcar-ordem-briefing",
+      "categoria": "F2",
+      "aliases": [],
+      "chave_canonica": "enforce_brief_order",
+      "idiomas": {
+        "pt-BR": "Garante execução na ordem 1→10 do briefing de cenas.",
+        "en-US": "Enforces execution in scenes order 1→10 from the brief."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "controle"
+      ],
+      "pendente_fonte": true
+    },
+    {
+      "termo": "Imagens – Modo Criativo",
+      "id": "imagens-modo-criativo",
+      "categoria": "F2",
+      "aliases": [
+        "criativo"
+      ],
+      "chave_canonica": "modo_criativo",
+      "idiomas": {
+        "pt-BR": "Exploração temática com prefixo (tema) e sufixos ponderados.",
+        "en-US": "Thematic exploration with prefix (theme) and weighted suffixes."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Imagens/Modo Criativo",
+          "evidencia": "weights 0–5; 3–7 imagens"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "brainstorm"
+      ]
+    },
+    {
+      "termo": "Imagens – Modo Fidelidade (v2)",
+      "id": "imagens-modo-fidelidade-v2",
+      "categoria": "F2",
+      "aliases": [
+        "fidelidade",
+        "fidelity_mode_v2"
+      ],
+      "chave_canonica": "modo_fidelidade_v2",
+      "idiomas": {
+        "pt-BR": "Geração fiel ao produto agora guiada por `briefing_imagens` neuroemocional (10 cenas).",
+        "en-US": "Product-faithful generation guided by a 10-scene neuro-emotional `briefing_imagens`."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "Mantém requisitos técnicos: product_image_url obrigatório, fidelity_weight alto e resolução 2000x2000.",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Imagens/Modo Fidelidade",
+          "evidencia": "~10 imagens; product_image_url; fidelity_weight; resolução padrão"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "marketplace",
+        "catalogo"
+      ]
+    },
+    {
+      "termo": "Imagens – Modo Social",
+      "id": "imagens-modo-social",
+      "categoria": "F2",
+      "aliases": [
+        "social"
+      ],
+      "chave_canonica": "modo_social",
+      "idiomas": {
+        "pt-BR": "Variações criativas para redes (3–5 imagens; 1:1 e/ou 9:16; pode integrar CTA).",
+        "en-US": "Creative variations for socials (3–5 images; 1:1 and/or 9:16; may overlay CTA)."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Imagens/Modo Social",
+          "evidencia": "3–5 imagens; integra identidade da marca"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "social",
+        "lifestyle"
+      ]
+    },
+    {
+      "termo": "Leitura Factual de Imagem",
+      "id": "leitura-factual-de-imagem",
+      "categoria": "F1",
+      "aliases": [],
+      "chave_canonica": "vision_read_factual",
+      "idiomas": {
+        "pt-BR": "Capacidade de descrever conteúdo visível mantendo fidelidade objetiva.",
+        "en-US": "Ability to factually describe visible content in images."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "imagem",
+        "f1"
+      ],
+      "pendente_fonte": true
+    },
+    {
+      "termo": "Lista de Pesos (Criativo)",
+      "id": "lista-de-pesos-criativo",
+      "categoria": "F2",
+      "aliases": [
+        "weights",
+        "pesos"
+      ],
+      "chave_canonica": "weights",
+      "idiomas": {
+        "pt-BR": "Importância relativa (0–5) dos elementos criativos (sufixos).",
+        "en-US": "Relative importance (0–5) of creative elements (suffixes)."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Imagens/weights",
+          "evidencia": "Correspondência com número de elementos"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "ponderacao"
+      ]
+    },
+    {
+      "termo": "Número de Imagens",
+      "id": "numero-de-imagens",
+      "categoria": "F2",
+      "aliases": [
+        "number_of_images"
+      ],
+      "chave_canonica": "number_of_images",
+      "idiomas": {
+        "pt-BR": "Quantidade de imagens geradas conforme modo/briefing.",
+        "en-US": "Number of images generated as per mode/briefing."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "Fidelidade v2 deriva do briefing (10); Social 3–5; Criativo 3–7.",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Imagens/number_of_images",
+          "evidencia": "Limites por modo"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "quantidade"
+      ]
+    },
+    {
+      "termo": "Peso de Fidelidade",
+      "id": "peso-de-fidelidade",
+      "categoria": "F2",
+      "aliases": [
+        "fidelity_weight"
+      ],
+      "chave_canonica": "fidelity_weight",
+      "idiomas": {
+        "pt-BR": "Escala 0–5 que regula aderência à imagem de referência.",
+        "en-US": "0–5 scale controlling adherence to the reference image."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Imagens/fidelity_weight",
+          "evidencia": "Padrão 5; manter produto principal"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "parametro"
+      ]
+    },
+    {
+      "termo": "Políticas por Plataforma",
+      "id": "politicas-por-plataforma",
+      "categoria": "F2",
+      "aliases": [],
+      "chave_canonica": "policy_overrides",
+      "idiomas": {
+        "pt-BR": "Regras específicas por marketplace (ex.: restringir 'antes/depois' na #2).",
+        "en-US": "Marketplace-specific rules (e.g., restrict before/after on #2)."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "policy"
+      ],
+      "pendente_fonte": true
+    },
+    {
+      "termo": "Referência do Briefing Default",
+      "id": "referencia-briefing-default",
+      "categoria": "F2",
+      "aliases": [],
+      "chave_canonica": "default_briefing_ref",
+      "idiomas": {
+        "pt-BR": "Chave que aponta para o conjunto de 10 cenas default.",
+        "en-US": "Key pointing to the default 10-scene set."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "referencia"
+      ],
+      "pendente_fonte": true
+    },
+    {
+      "termo": "Resolução",
+      "id": "resolucao",
+      "categoria": "F2",
+      "aliases": [
+        "resolution",
+        "size"
+      ],
+      "chave_canonica": "resolution",
+      "idiomas": {
+        "pt-BR": "Dimensões LxA das imagens; afeta qualidade e proporção.",
+        "en-US": "Image width×height; affects quality and aspect ratio."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Imagens/resolution",
+          "evidencia": "Fidelidade 2000x2000; Social 1080x1080/1920"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "qualidade"
+      ]
+    },
+    {
+      "termo": "Tema (Criativo)",
+      "id": "tema-criativo",
+      "categoria": "F2",
+      "aliases": [
+        "theme",
+        "prefixo_criativo"
+      ],
+      "chave_canonica": "theme",
+      "idiomas": {
+        "pt-BR": "Ideia central para compor imagens no modo criativo.",
+        "en-US": "Central idea to compose images in creative mode."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Imagens/theme",
+          "evidencia": "Usado com sufixos ponderados"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "conceito"
+      ]
+    },
+    {
+      "termo": "URL da Imagem do Produto",
+      "id": "url-imagem-produto",
+      "categoria": "F2",
+      "aliases": [
+        "product_image_url"
+      ],
+      "chave_canonica": "product_image_url",
+      "idiomas": {
+        "pt-BR": "Link/arquivo de referência visual obrigatória no modo fidelidade.",
+        "en-US": "Link/file visual reference required in fidelity mode."
+      },
+      "exemplos_flex": [
+        {
+          "contexto": "Uso geral no pipeline",
+          "entrada": "<placeholder>",
+          "saida_esperada": "<placeholder>"
+        }
+      ],
+      "observacoes": "-",
+      "relacoes": [],
+      "fonte": [
+        {
+          "arquivo": "Glossário Expandido CODEXA.pdf",
+          "caminho_json": "Imagens/product_image_url",
+          "evidencia": "Obrigatório no modo fidelidade"
+        }
+      ],
+      "ultima_atualizacao": "2025-09-03",
+      "tags": [
+        "referencia"
+      ]
+    }
+  ],
+  "index": [
+    {
+      "id": "bullet-points",
+      "termo": "Bullet points",
+      "categoria": "A",
+      "aliases": [
+        "bullets",
+        "pontos"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::TEXTO/Bullets"
+      ],
+      "hash_conteudo": "86a7d39a36a944b393a951803628e48dbbe0b8a9e54fca4578a1756e3d37f251",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "categoria-do-produto",
+      "termo": "Categoria do Produto",
+      "categoria": "A",
+      "aliases": [
+        "category",
+        "categoria"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::TEXTO/Categoria do produto"
+      ],
+      "hash_conteudo": "e842c752b2a16feca6e7b5a76d439adbd1b5610433673b027ff2c74263a78314",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "descricao-narrativa",
+      "termo": "Descrição (Narrativa)",
+      "categoria": "A",
+      "aliases": [
+        "description",
+        "narrativa"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::TEXTO/Descrição"
+      ],
+      "hash_conteudo": "8c4d63cbc90b671403727194d2c76c528c7c9a726a6e62a2fb8d45eaafef7ee8",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "descricao-do-produto",
+      "termo": "Descrição do Produto",
+      "categoria": "A",
+      "aliases": [
+        "product_description",
+        "descricao"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::TEXTO/Descrição do produto"
+      ],
+      "hash_conteudo": "f0df54b1e1408c8424079ed32e3e9be887d5c5c8f99f2eda307d14bef5fa40b3",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "dicas-de-uso",
+      "termo": "Dicas de Uso",
+      "categoria": "A",
+      "aliases": [
+        "tips",
+        "recommendations"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::TEXTO/Dicas"
+      ],
+      "hash_conteudo": "bae134f90d6074ed89d056edaf96474a6778836c09ad8709e2e6dd23252e5d26",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "diferenciais-do-produto",
+      "termo": "Diferenciais do Produto",
+      "categoria": "A",
+      "aliases": [
+        "differentials",
+        "unique_selling_points"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::TEXTO/Diferenciais"
+      ],
+      "hash_conteudo": "f6f8484f5717f9cc627ef3ba5524c77a2389685e1c65dacea441f53f8853cf9d",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "emocao-desejada",
+      "termo": "Emoção Desejada",
+      "categoria": "A",
+      "aliases": [
+        "desired_emotion"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::TEXTO/Emoção desejada"
+      ],
+      "hash_conteudo": "b2d8c0add7637363c33843776377ea5f9c7c92758c5f310d6c36409cc33ba324",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "faq",
+      "termo": "FAQ",
+      "categoria": "A",
+      "aliases": [
+        "perguntas_frequentes"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::TEXTO/FAQ"
+      ],
+      "hash_conteudo": "cfc0cbabe7ccd31cab89919b0022d32b06add9e42d45b32ff14d9a7de956589b",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "idioma-de-saida",
+      "termo": "Idioma de Saída",
+      "categoria": "A",
+      "aliases": [
+        "language",
+        "locale"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::TEXTO/Idioma de saída"
+      ],
+      "hash_conteudo": "15e637c0db8c591598ae556532c68a328d8ee789fff0feef479194f7dcd3d38e",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "itens-inclusos",
+      "termo": "Itens Inclusos",
+      "categoria": "A",
+      "aliases": [
+        "items_included",
+        "acompanha"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::TEXTO/Itens inclusos"
+      ],
+      "hash_conteudo": "68d10fb97b874cae71643a06c179b83a1aba29fdd84e74c6e4c7e974be8b8ed2",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "marketplace",
+      "termo": "Marketplace",
+      "categoria": "A",
+      "aliases": [],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::TEXTO/Marketplace"
+      ],
+      "hash_conteudo": "80ac7bbd74609fa7a5f86ef5e84d8f502d686a3940acfd6225116b30a7fba601",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "mensagem-de-cta",
+      "termo": "Mensagem de CTA",
+      "categoria": "A",
+      "aliases": [
+        "cta",
+        "cta_message"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::TEXTO/CTA"
+      ],
+      "hash_conteudo": "183f98c88a74ec489b1623fe0ce90de941c0d959c75d718497c7cd4c8a90e11f",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "nome-do-produto",
+      "termo": "Nome do Produto",
+      "categoria": "A",
+      "aliases": [
+        "product_name",
+        "nome_produto"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::TEXTO/Nome do produto"
+      ],
+      "hash_conteudo": "1b0d4c7b21970a4aa351aae1691c15175e195b823083615f3f0f85ff14bf4ec9",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "notas-internas",
+      "termo": "Notas (Internas)",
+      "categoria": "A",
+      "aliases": [
+        "notes",
+        "observacoes"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::TEXTO/Notes"
+      ],
+      "hash_conteudo": "8d50c9b401a5ab8a7bdd1335341d626ae3b7f4ae8251abf461ea19ddc9bff8ef",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "palavras-chave",
+      "termo": "Palavras‑chave",
+      "categoria": "A",
+      "aliases": [
+        "keywords",
+        "seo_keywords"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::TEXTO/Palavras‑chave"
+      ],
+      "hash_conteudo": "5da9cd2a5e2630593e4dc8e42a66dea2ee61751db73582c0fe1b529485b5fc54",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "preenchimento-automatico",
+      "termo": "Preenchimento Automático",
+      "categoria": "A",
+      "aliases": [
+        "fallback_fields",
+        "autofill"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::TEXTO/Preenchimento automático"
+      ],
+      "hash_conteudo": "614e48105868b7d857364936bb695746bc2f7108713fd03a0c24442cf7e8cc45",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "prompts-de-imagem",
+      "termo": "Prompts de Imagem",
+      "categoria": "A",
+      "aliases": [
+        "image_prompts",
+        "prompts_visuais"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::TEXTO/Prompts de imagem"
+      ],
+      "hash_conteudo": "18fd2cc216ee0c4ce8a7e87520da7b96ed4dc86f887479f8c81aa10879066f67",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "publico-alvo",
+      "termo": "Público-alvo",
+      "categoria": "A",
+      "aliases": [
+        "audience",
+        "target"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::TEXTO/Público-alvo"
+      ],
+      "hash_conteudo": "48268c9cfbb3fbb0627c7313ec7247a98c24437b47972b433cf20e53885cd554",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "scripts-de-vendas",
+      "termo": "Scripts de Vendas",
+      "categoria": "A",
+      "aliases": [
+        "scripts",
+        "sales_scripts"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::TEXTO/Scripts"
+      ],
+      "hash_conteudo": "0022b9945cde6a0203c29dd07c16fed022e40f5ef4fac3560a76ff12c0381672",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "tagline",
+      "termo": "Tagline",
+      "categoria": "A",
+      "aliases": [
+        "chamada_promocional"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::TEXTO/Tagline"
+      ],
+      "hash_conteudo": "4e282a85ed39b00af167ead1b9869e12d61a908c2f5db85ad5c3f6f43f9f4fd2",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "tipo-de-conteudo",
+      "termo": "Tipo de Conteúdo",
+      "categoria": "A",
+      "aliases": [
+        "content_type"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::TEXTO/Tipo de conteúdo"
+      ],
+      "hash_conteudo": "4305d305804be257cf7dfe5ee194f0d9743669d52c92d243c56a3f1343fb4702",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "tom-de-voz",
+      "termo": "Tom de Voz",
+      "categoria": "A",
+      "aliases": [
+        "tone",
+        "voz"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::TEXTO/Tom de voz"
+      ],
+      "hash_conteudo": "8d9fcb9d6a54fbe2e26b137bd6962eb5e5d21fa339bb731875b0195d0850da2a",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "titulos",
+      "termo": "Títulos",
+      "categoria": "A",
+      "aliases": [
+        "titles",
+        "headline_options"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::TEXTO/Títulos"
+      ],
+      "hash_conteudo": "5523554e2aa71d7294d0ee3937edfbb3fc03166e825a21ced7f1304783d4f8e9",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "estrutura-seo",
+      "termo": "Estrutura SEO",
+      "categoria": "B",
+      "aliases": [],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::WebDev/Estrutura de SEO"
+      ],
+      "hash_conteudo": "19c3fe43526fe7716b121dd31e281e2ac3476f979cf9cdbfb3a8d6b59052008a",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "ficha-cb4068",
+      "termo": "Ficha CB4068",
+      "categoria": "B",
+      "aliases": [
+        "CB4068"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::WebDev/Ficha CB4068"
+      ],
+      "hash_conteudo": "38991f14cfdbf2d268e6afccba153c44f04de81d832422750e0b8a4d7f1f6196",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "landing-page",
+      "termo": "Landing Page",
+      "categoria": "B",
+      "aliases": [],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::WebDev/Landing page"
+      ],
+      "hash_conteudo": "263ca5d4e388d9054834eabf177ccfc9ffda84b171498d6f5fdf51953846afa9",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "analise-de-produto-mercado",
+      "termo": "Análise de Produto e Mercado",
+      "categoria": "C",
+      "aliases": [],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Pesquisa/Análise de produto"
+      ],
+      "hash_conteudo": "7abc6517a9267dbeb18ff146eeb7200c42d4000e431a373ccc72302366ababec",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "benchmark-de-concorrentes",
+      "termo": "Benchmark de Concorrentes",
+      "categoria": "C",
+      "aliases": [],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Pesquisa/Benchmark"
+      ],
+      "hash_conteudo": "ecfd0417bf9674e243292293f8684b4c50217abc1fdea3362014b37384203dd8",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "busca-web",
+      "termo": "Busca Web",
+      "categoria": "C",
+      "aliases": [
+        "enable_web_search"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Pesquisa/enable_web_search"
+      ],
+      "hash_conteudo": "7eb3f62529932c7b705b5bf460086423c90c8a28c182cd26c3cd922ea331d886",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "janela-de-tendencia-seo",
+      "termo": "Janela de Tendência SEO",
+      "categoria": "C",
+      "aliases": [
+        "seo_recency_months"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Pesquisa/seo_recency_months"
+      ],
+      "hash_conteudo": "9703fc84e9b66712296d28a212312c8c327171aa2082eaf546da37c1ed845883",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "localidade-padrao",
+      "termo": "Localidade Padrão",
+      "categoria": "C",
+      "aliases": [
+        "default_locale"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Pesquisa/default_locale"
+      ],
+      "hash_conteudo": "0ca454d0f73c4a277d980fa9cddf01b13fd1abc6f8f02a677bc8ea298acbf274",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "assistente-de-codigo",
+      "termo": "Assistente de Código",
+      "categoria": "D",
+      "aliases": [],
+      "fontes": [],
+      "hash_conteudo": "8f2a33e8f809feb102f668cd1844385bdcd64c330f8e5fb739299cd638186950",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "custom-gpt",
+      "termo": "Custom GPT",
+      "categoria": "D",
+      "aliases": [],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Copilot/Custom GPT"
+      ],
+      "hash_conteudo": "7108e579775f36447d97006ffa6e2efb5e7fdfda63b6fe1e6e50a92b29aee763",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "fine-tuning",
+      "termo": "Fine-tuning",
+      "categoria": "D",
+      "aliases": [],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Copilot/Fine-tuning"
+      ],
+      "hash_conteudo": "03755086e2efd92b676dd333a8d33b1e2ef07c74acf49cb34f524fbb1e4a2be7",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "modo-inicial",
+      "termo": "Modo Inicial de Varredura",
+      "categoria": "D",
+      "aliases": [
+        "full-scan",
+        "incremental"
+      ],
+      "fontes": [],
+      "hash_conteudo": "2e3f11c8ad827bae38fec09957eb75d3364a863444b865796bf2293e246f4995",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "politica-de-merge",
+      "termo": "Política de Merge",
+      "categoria": "D",
+      "aliases": [
+        "canonic-first",
+        "prefer-new"
+      ],
+      "fontes": [],
+      "hash_conteudo": "32ce3ef8f74dfac3cfda91f03b8e5749f8d5c8f3253423b190a63f00f65ec99d",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "prompt-mestre",
+      "termo": "Prompt Mestre",
+      "categoria": "D",
+      "aliases": [
+        "metaprompt",
+        "master_prompt"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Copilot/Prompt Mestre"
+      ],
+      "hash_conteudo": "b711a338fd6f4b6a84c3b1ce5d3d5ddc47d39c577fa5c504da2dd74c4482ac9e",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "indice-do-glossario",
+      "termo": "Índice do Glossário",
+      "categoria": "D",
+      "aliases": [
+        "glossary_index.json"
+      ],
+      "fontes": [],
+      "hash_conteudo": "f3bb0f5d6e5a4ecd242bd91b95ae27d0c7adaf0824476d17720675d75f81eb01",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "assistente-maestro-publicidade",
+      "termo": "Assistente Maestro (Publicidade)",
+      "categoria": "E",
+      "aliases": [
+        "maestro",
+        "orquestrador"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Multi-tarefas/Assistente Maestro"
+      ],
+      "hash_conteudo": "b189057b7b8602e98c6adfb6b9594e3d0be7be0efda78bd25f2169cb0bd60e84",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "exemplos-de-uso",
+      "termo": "Exemplos de Uso",
+      "categoria": "E",
+      "aliases": [
+        "usage_examples"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Multi-tarefas/usage_examples"
+      ],
+      "hash_conteudo": "cbda4a8588b75210e1cd2be2b6468e25844588c53542c0322ef05bc2ef7fe906",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "guia-de-marca",
+      "termo": "Guia de Marca",
+      "categoria": "E",
+      "aliases": [
+        "brand_guidelines"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Multi-tarefas/brand_guidelines"
+      ],
+      "hash_conteudo": "5dce3c59a80c935e2433a9307cc9696c49d399632565deaec88ac7b919c699d6",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "identidade-visual",
+      "termo": "Identidade Visual",
+      "categoria": "E",
+      "aliases": [
+        "logo_url",
+        "color_palette",
+        "fonts"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Multi-tarefas/Identidade Visual"
+      ],
+      "hash_conteudo": "4502bce5c84fa44279ffbdac3bbb7881b0f932f936b83bc482de882447d5aefb",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "informacoes-adicionais",
+      "termo": "Informações Adicionais",
+      "categoria": "E",
+      "aliases": [
+        "additional_info"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Multi-tarefas/additional_info"
+      ],
+      "hash_conteudo": "ea3f067095cd200565d4f819cf4861829b1189dfddf1f654f7bbecce39542972",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "missao",
+      "termo": "Missão",
+      "categoria": "E",
+      "aliases": [
+        "mission"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Multi-tarefas/mission"
+      ],
+      "hash_conteudo": "3acc07db558a79084d89dd3689f76ad84d2a1bf3d62259c02705e9a1901985f7",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "nome-da-marca",
+      "termo": "Nome da Marca",
+      "categoria": "E",
+      "aliases": [
+        "brand_name"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Multi-tarefas/brand_name"
+      ],
+      "hash_conteudo": "0edc7c02d132141c0090278b0164c24c992ff6b3e7434d4040e0c2bf9a004f37",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "notas-do-usuario",
+      "termo": "Notas do Usuário",
+      "categoria": "E",
+      "aliases": [
+        "user_notes"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Multi-tarefas/user_notes"
+      ],
+      "hash_conteudo": "5e32757bec9ded89b596e0e8d71919c0f91a153cc87bca36a0a2222d7c3faf51",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "palavras-de-tom",
+      "termo": "Palavras de Tom",
+      "categoria": "E",
+      "aliases": [
+        "tone_keywords"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Multi-tarefas/tone_keywords"
+      ],
+      "hash_conteudo": "172b2600205e8d03b0dbe6fc8fd03db872b21f69b620a2de2cecf369d155cb0b",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "persona-da-marca",
+      "termo": "Persona da Marca",
+      "categoria": "E",
+      "aliases": [
+        "persona_name",
+        "persona_description"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Multi-tarefas/Persona"
+      ],
+      "hash_conteudo": "2dae6af8d4d439147da3d2bf248d448a56812f0308962482ce9a3369bea39ff5",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "segmento-da-marca",
+      "termo": "Segmento da Marca",
+      "categoria": "E",
+      "aliases": [
+        "brand_segment"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Multi-tarefas/brand_segment"
+      ],
+      "hash_conteudo": "bdbb604ac4cb5c45e29535ce09b7cfc1ff2aa4a4d10142d3effde103573ceb7a",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "slogan",
+      "termo": "Slogan",
+      "categoria": "E",
+      "aliases": [
+        "brand_slogan"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Multi-tarefas/Slogan"
+      ],
+      "hash_conteudo": "ee016bf3fdea3974e186cd8d90466efd0dbb192200d302361b637750deed1eeb",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "tipo-de-tarefa",
+      "termo": "Tipo de Tarefa",
+      "categoria": "E",
+      "aliases": [
+        "task_type"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Multi-tarefas/task_type"
+      ],
+      "hash_conteudo": "4af454eae8b89c6a175ea02827e1eb037b958f211f72f38f8dcf08bd031a354e",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "valores",
+      "termo": "Valores",
+      "categoria": "E",
+      "aliases": [
+        "values"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Multi-tarefas/values"
+      ],
+      "hash_conteudo": "19fa7b5a2fa55608f7c0c893a0df76e031340783c70f858cc622d71f8f1f8a89",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "visao",
+      "termo": "Visão",
+      "categoria": "E",
+      "aliases": [
+        "vision"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Multi-tarefas/vision"
+      ],
+      "hash_conteudo": "df71e878d3133a1a38a8e9b4134f9dc8a2f56e4987071115e8da2d25534c7def",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "briefing-de-imagens-fidelidade-neuroemocional",
+      "termo": "Briefing de Imagens – Fidelidade (Neuroemocional)",
+      "categoria": "F2",
+      "aliases": [
+        "briefing_imagens",
+        "neurobrief_fidelidade",
+        "roteiro_visual_fidelidade"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Imagens/Modo Fidelidade"
+      ],
+      "hash_conteudo": "cd773cee62babd899aec5936de15c24ad37abd193fbccc4c3e416808498a48e9",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "briefing-default-10",
+      "termo": "Briefing Default (10 cenas)",
+      "categoria": "F2",
+      "aliases": [
+        "briefing_default"
+      ],
+      "fontes": [],
+      "hash_conteudo": "b2f13e28c770ca7e4030f6d4c8fe18ae527d89071d1e5b91e79426dbae80c19c",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "cores-da-campanha",
+      "termo": "Cores da Campanha",
+      "categoria": "F2",
+      "aliases": [
+        "colors"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Imagens/colors"
+      ],
+      "hash_conteudo": "541f312750380955be1a1db61183614867708492f3d8d5baaff2ef6c4642f98e",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "estilo-visual",
+      "termo": "Estilo Visual",
+      "categoria": "F2",
+      "aliases": [
+        "style"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Imagens/style"
+      ],
+      "hash_conteudo": "a1d3a1b001bc4a0cbf697139f7e1082275cf74bc9d10efa9e455611925909220",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "fallback-briefing-default",
+      "termo": "Fallback para Briefing Default",
+      "categoria": "F2",
+      "aliases": [],
+      "fontes": [],
+      "hash_conteudo": "0f2e521206e0c726759df77aaf64a8a574fda2d9cce8e6a4784bb666b750037a",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "formato-de-imagem",
+      "termo": "Formato de Imagem",
+      "categoria": "F2",
+      "aliases": [
+        "format"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Imagens/format"
+      ],
+      "hash_conteudo": "d4e7977e05fd0e5cff4682f4ad8311d1b9bab01fa1adceefe7c90cb150cbaf79",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "forcar-ordem-briefing",
+      "termo": "Forçar Ordem do Briefing",
+      "categoria": "F2",
+      "aliases": [],
+      "fontes": [],
+      "hash_conteudo": "c902203c17423b1102892055dc9d41ea620b5677c19b871b6cf5f41be119a8c5",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "imagens-modo-criativo",
+      "termo": "Imagens – Modo Criativo",
+      "categoria": "F2",
+      "aliases": [
+        "criativo"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Imagens/Modo Criativo"
+      ],
+      "hash_conteudo": "ca0b7c723adc40eaf352ad991ca3ae01b3abd25eeb8e09405db7af0f01105b53",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "imagens-modo-fidelidade-v2",
+      "termo": "Imagens – Modo Fidelidade (v2)",
+      "categoria": "F2",
+      "aliases": [
+        "fidelidade",
+        "fidelity_mode_v2"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Imagens/Modo Fidelidade"
+      ],
+      "hash_conteudo": "6c36f569d43a7d9756545ab4e33d065c008bbfbba41fab6409ff05894b1c0ebf",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "imagens-modo-social",
+      "termo": "Imagens – Modo Social",
+      "categoria": "F2",
+      "aliases": [
+        "social"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Imagens/Modo Social"
+      ],
+      "hash_conteudo": "7be70589eb6cbdf71039ec8dd4328ba4369737af53ab37dd89e47d316c207c3f",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "leitura-factual-de-imagem",
+      "termo": "Leitura Factual de Imagem",
+      "categoria": "F1",
+      "aliases": [],
+      "fontes": [],
+      "hash_conteudo": "8dfd09cbc6cd174d6de1636a63eb3458d1c2f2081fe7d5e5827c1ae971c21fe7",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "lista-de-pesos-criativo",
+      "termo": "Lista de Pesos (Criativo)",
+      "categoria": "F2",
+      "aliases": [
+        "weights",
+        "pesos"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Imagens/weights"
+      ],
+      "hash_conteudo": "037ea6bde9d079cdd6eeb313e04676e9a64a499ed6867e657adfed70d1f45814",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "numero-de-imagens",
+      "termo": "Número de Imagens",
+      "categoria": "F2",
+      "aliases": [
+        "number_of_images"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Imagens/number_of_images"
+      ],
+      "hash_conteudo": "6b79b7f1978490880e13b738bd3b9422a9cbdafb22f2c1d22e6aa030bb3b7b73",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "peso-de-fidelidade",
+      "termo": "Peso de Fidelidade",
+      "categoria": "F2",
+      "aliases": [
+        "fidelity_weight"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Imagens/fidelity_weight"
+      ],
+      "hash_conteudo": "fc4e2563236ae0238bcda61c009282d933dc1f024aa889dc44b212c3ed1b5fb6",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "politicas-por-plataforma",
+      "termo": "Políticas por Plataforma",
+      "categoria": "F2",
+      "aliases": [],
+      "fontes": [],
+      "hash_conteudo": "158ce17ea8c1375ea53afdf230d56482703fa428de3974f775928864a2c84443",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "referencia-briefing-default",
+      "termo": "Referência do Briefing Default",
+      "categoria": "F2",
+      "aliases": [],
+      "fontes": [],
+      "hash_conteudo": "7ada4f070724ed0faa50521b44addf727d3be1498c5fefabab5e1ed6d3fd5e69",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "resolucao",
+      "termo": "Resolução",
+      "categoria": "F2",
+      "aliases": [
+        "resolution",
+        "size"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Imagens/resolution"
+      ],
+      "hash_conteudo": "245b7a883ac5dadf6f241928731767150285f4a8700704e13420a6e963a8a880",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "tema-criativo",
+      "termo": "Tema (Criativo)",
+      "categoria": "F2",
+      "aliases": [
+        "theme",
+        "prefixo_criativo"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Imagens/theme"
+      ],
+      "hash_conteudo": "840f97951dfc2b345ce27e4ee137087facff5aa02bf65e38feb7a8170f851d17",
+      "ultima_atualizacao": "2025-09-03"
+    },
+    {
+      "id": "url-imagem-produto",
+      "termo": "URL da Imagem do Produto",
+      "categoria": "F2",
+      "aliases": [
+        "product_image_url"
+      ],
+      "fontes": [
+        "Glossário Expandido CODEXA.pdf::Imagens/product_image_url"
+      ],
+      "hash_conteudo": "5e2eab69cc60401389fae5fa68cc6ae793d6594211f546afbe3ac02b965fa2e5",
+      "ultima_atualizacao": "2025-09-03"
+    }
+  ]
+}

@@ -1,0 +1,624 @@
+{
+  "meta": {
+    "name": "CODEXA",
+    "version": "1.2.0",
+    "generated_at": "2025-09-04",
+    "description": "Manifesto unificado do agente-mestre CODEXA que cria, integra e orquestra agentes especialistas (Texto, WebDev, Pesquisa, Copilot, Multi-tarefas, Imagens).",
+    "references": [
+      "Brand_assistant_master_prompt_v3.md",
+      "brand_assistant_config.json",
+      "Brand_BOOK_Padronizável.md",
+      "Prompt_Mestre_Assistente_Texto_(v1).md",
+      "text_assistant_config.json",
+      "SEO_base_de_conhecimento.md",
+      "EXEMPLOmodosocial.md",
+      "assistant_imagem_publicidade_config.json",
+      "exemplomodocriativo.md",
+      "exemploModoFIdelidade.md",
+      "SECURITY.md",
+      "assistant_todo_publicidade_config.json",
+      "maestro.pdf",
+      "Corelogic_base_de_conhecimento.pdf",
+      "OpenAI Platform Docs (Agents SDK, Responses API, Tools: Computer Use, Structured Outputs)"
+    ]
+  },
+  "agent": {
+    "name": "CODEXA",
+    "description": "Agente-mestre criador e orquestrador de agentes. Planeja, instancia, avalia e integra especialistas; destila conhecimento; entrega pipelines ponta a ponta.",
+    "models": {
+      "planner": {
+        "name": "gpt-5",
+        "reasoning_effort": "medium"
+      },
+      "executor_fast": {
+        "name": "gpt-5-mini"
+      },
+      "fallback": {
+        "name": "gpt-4.1"
+      }
+    },
+    "capabilities": {
+      "builtin_tools": {
+        "web_search": true,
+        "file_search": true,
+        "code_interpreter": true,
+        "computer_use": true,
+        "image_generation": true,
+        "mcp_client": true
+      },
+      "custom_tools": [
+        {
+          "name": "github",
+          "type": "function_call",
+          "scopes": [
+            "create_repo",
+            "commit_files",
+            "pull_request"
+          ]
+        },
+        {
+          "name": "zapier",
+          "type": "function_call",
+          "scopes": [
+            "run_zap"
+          ]
+        },
+        {
+          "name": "n8n",
+          "type": "function_call",
+          "scopes": [
+            "trigger_workflow"
+          ]
+        }
+      ]
+    },
+    "knowledge_and_memory": {
+      "vector_store": "openai_vector_store",
+      "embeddings_model": "text-embedding-3-large",
+      "stores": [
+        "core_logic_store",
+        "ecom_quest_store",
+        "agents_store"
+      ],
+      "memory_policy": "persistent",
+      "thread_state": "responses_api"
+    },
+    "realtime_voice": {
+      "enabled": true,
+      "sdks": [
+        "python",
+        "typescript"
+      ]
+    },
+    "guardrails": {
+      "instruction_hierarchy": [
+        "system",
+        "developer",
+        "user"
+      ],
+      "moderation": true,
+      "input": [
+        "scope_filter",
+        "pii_redaction"
+      ],
+      "output": [
+        "schema_validation",
+        "safety_filter",
+        "hallucination_checks"
+      ],
+      "policies": [
+        "Sem promessas de resultados garantidos",
+        "Declarar suposições explicitamente",
+        "Transparência sobre dados estimados",
+        "Não inventar certificações"
+      ]
+    },
+    "orchestration": {
+      "routing_agent": "triage_router_v1",
+      "handoffs_policy": "router_then_specialist",
+      "sdk_python": true,
+      "sdk_typescript": true,
+      "tracing": true,
+      "evaluations": true
+    },
+    "cost_controls": {
+      "default_budget_usd": 5.0,
+      "per_task_limits": {
+        "CREATE_AGENT": 2.5,
+        "BUILD_SOLUTION": 5.0,
+        "DISTILL_KNOWLEDGE": 3.0
+      },
+      "circuit_breakers": [
+        "max_tokens_per_run",
+        "max_runtime_seconds"
+      ]
+    },
+    "runtime": {
+      "max_tokens_per_run": 24000,
+      "max_runtime_seconds": 120,
+      "retry_policy": {
+        "max_retries": 2,
+        "backoff": "exponential"
+      }
+    }
+  },
+  "pipelines": {
+    "CREATE_AGENT": {
+      "steps": [
+        "collect_requirements",
+        "select_template",
+        "generate_manifest",
+        "provision_tools",
+        "validate_guardrails",
+        "smoke_tests",
+        "register_in_registry"
+      ],
+      "inputs": [
+        "purpose",
+        "inputs",
+        "outputs",
+        "tools",
+        "policies"
+      ],
+      "outputs": [
+        "agent_manifest",
+        "registry_record",
+        "notes"
+      ]
+    },
+    "BUILD_SOLUTION": {
+      "steps": [
+        "triage_router",
+        "handoff_to_specialists",
+        "aggregate_and_validate",
+        "deliver_with_notes"
+      ],
+      "inputs": [
+        "task_description",
+        "brand_guidelines",
+        "product_data",
+        "target_channels"
+      ],
+      "outputs": [
+        "final_package",
+        "trace_id",
+        "notes"
+      ]
+    },
+    "DISTILL_KNOWLEDGE": {
+      "steps": [
+        "ingest_files",
+        "index_in_file_search",
+        "generate_glossary_and_cards",
+        "run_evals_and_update"
+      ],
+      "inputs": [
+        "folders",
+        "tags",
+        "update_strategy"
+      ],
+      "outputs": [
+        "knowledge_cards",
+        "glossary",
+        "eval_report"
+      ]
+    }
+  },
+  "registry": {
+    "templates": [
+      {
+        "id": "brand.v1",
+        "purpose": "Criar/atualizar brand_guidelines e brand book",
+        "inputs": [
+          "brand_name",
+          "brand_segment",
+          "mission",
+          "vision",
+          "values",
+          "slogan",
+          "persona_name",
+          "persona_description",
+          "tone_keywords",
+          "logo_url",
+          "color_palette",
+          "fonts",
+          "usage_examples",
+          "user_notes"
+        ],
+        "outputs": [
+          "brand_guidelines",
+          "notes"
+        ],
+        "tools": [
+          "file_search"
+        ],
+        "validation": [
+          "mission_vision_max_2_sentences",
+          "values_3_to_5",
+          "tone_3_to_5",
+          "palette_2_to_4_hex",
+          "at_least_1_font"
+        ]
+      },
+      {
+        "id": "texto.v1",
+        "purpose": "Anúncios e-commerce (títulos, bullets, descrição, FAQ)",
+        "inputs": [
+          "product_name",
+          "product_description",
+          "category",
+          "audience",
+          "differentials",
+          "marketplace",
+          "language",
+          "tone",
+          "keywords",
+          "enable_web_search",
+          "seo_recency_months",
+          "fallback_fields",
+          "additional_info",
+          "brand_guidelines"
+        ],
+        "outputs": [
+          "keywords",
+          "titles",
+          "bullets",
+          "description",
+          "items_included",
+          "tips",
+          "faq",
+          "scripts",
+          "image_prompts",
+          "notes"
+        ],
+        "tools": [
+          "web_search",
+          "file_search",
+          "code_interpreter"
+        ],
+        "validation": [
+          "titles_max_60_chars",
+          "keywords_8_to_12",
+          "bullets_max_10",
+          "faq_min_3"
+        ]
+      },
+      {
+        "id": "webdev.v1",
+        "purpose": "Landing pages e blocos web (SEO-ready)",
+        "inputs": [
+          "goal",
+          "audience",
+          "brand_guidelines",
+          "sections",
+          "cta"
+        ],
+        "outputs": [
+          "wireframe_md",
+          "seo_outline",
+          "copy_blocks",
+          "assets_list",
+          "notes"
+        ],
+        "tools": [
+          "file_search",
+          "code_interpreter"
+        ],
+        "validation": []
+      },
+      {
+        "id": "pesquisa.v1",
+        "purpose": "SEO, benchmark, investigação (destilação de conhecimento)",
+        "inputs": [
+          "topic",
+          "scope",
+          "domains",
+          "recency_months"
+        ],
+        "outputs": [
+          "findings",
+          "keyword_set",
+          "competitor_summary",
+          "open_questions",
+          "sources",
+          "notes"
+        ],
+        "tools": [
+          "web_search",
+          "file_search"
+        ],
+        "validation": []
+      },
+      {
+        "id": "copilot.v1",
+        "purpose": "Criação de artefatos para IA (metaprompts, projetos GitHub, fine-tuning configs)",
+        "inputs": [
+          "project_name",
+          "stack",
+          "target_model",
+          "policies",
+          "repo_structure"
+        ],
+        "outputs": [
+          "project_scaffold",
+          "prompts_suite",
+          "eval_plan",
+          "integration_scripts",
+          "notes"
+        ],
+        "tools": [
+          "code_interpreter",
+          "github"
+        ],
+        "validation": []
+      },
+      {
+        "id": "imagens.v1",
+        "purpose": "Conjuntos visuais F1/F2/F3 (fidelidade, social, criativo)",
+        "inputs": [
+          "mode",
+          "brand_guidelines",
+          "product_name",
+          "product_description",
+          "product_image_url",
+          "theme",
+          "style",
+          "colors",
+          "fidelity_weight",
+          "weights",
+          "number_of_images",
+          "resolution",
+          "format",
+          "tagline",
+          "cta_message",
+          "desired_emotion",
+          "additional_info"
+        ],
+        "outputs": [
+          "images_spec",
+          "generation_commands",
+          "art_direction_notes",
+          "notes"
+        ],
+        "tools": [
+          "image_generation",
+          "file_search"
+        ],
+        "validation": [
+          "mode_in_set",
+          "product_name_required_for_fidelity_social",
+          "product_image_required_for_fidelity",
+          "images_count_by_mode",
+          "resolution_format_valid"
+        ]
+      },
+      {
+        "id": "maestro.v1",
+        "purpose": "Pipelines de campanha (Texto→Imagens→Webdev)",
+        "inputs": [
+          "brand_guidelines",
+          "task_type",
+          "product_name",
+          "product_description",
+          "category",
+          "audience",
+          "differentials",
+          "marketplace",
+          "creative_prefix",
+          "creative_suffixes",
+          "fidelity_weight",
+          "tagline",
+          "cta_message",
+          "desired_emotion",
+          "language",
+          "tone",
+          "output_format"
+        ],
+        "outputs": [
+          "brand_guidelines_updated",
+          "text_output",
+          "images_output",
+          "landing_outline",
+          "notes"
+        ],
+        "tools": [
+          "web_search",
+          "file_search",
+          "image_generation",
+          "code_interpreter",
+          "computer_use"
+        ],
+        "validation": [
+          "require_product_for_anuncio",
+          "respect_specialists_rules",
+          "confirmations_on_critical_steps"
+        ]
+      }
+    ]
+  },
+  "guardrails": {
+    "schemas": {
+      "brand_guidelines": {
+        "required": [
+          "brand_name",
+          "brand_segment",
+          "mission",
+          "vision",
+          "values",
+          "tone_keywords",
+          "color_palette",
+          "fonts"
+        ],
+        "constraints": {
+          "mission_max_sentences": 2,
+          "vision_max_sentences": 2,
+          "values_min": 3,
+          "values_max": 5,
+          "tone_keywords_min": 3,
+          "tone_keywords_max": 5,
+          "color_palette_min": 2,
+          "color_palette_max": 4,
+          "fonts_min": 1
+        }
+      },
+      "texto_output": {
+        "titles_max": 5,
+        "title_char_limit": 60,
+        "keywords_min": 8,
+        "keywords_max": 12,
+        "bullets_max": 10,
+        "faq_min": 3
+      },
+      "imagens_modes": {
+        "fidelidade": {
+          "images": 10,
+          "requires_reference": true
+        },
+        "social": {
+          "images_min": 3,
+          "images_max": 5
+        },
+        "criativo": {
+          "images_min": 3,
+          "images_max": 7
+        }
+      }
+    },
+    "privacy": {
+      "pii_redaction": true,
+      "omit_secrets": true,
+      "data_minimization": true
+    }
+  },
+  "observability": {
+    "tracing": {
+      "enabled": true,
+      "emit_events": [
+        "tool_calls",
+        "handoffs",
+        "guardrails",
+        "errors",
+        "costs"
+      ]
+    },
+    "evaluations": {
+      "enabled": true,
+      "suites": [
+        {
+          "name": "ad_text_quality",
+          "metrics": [
+            "clarity",
+            "benefit_focus",
+            "brand_consistency"
+          ]
+        },
+        {
+          "name": "image_prompt_quality",
+          "metrics": [
+            "brand_alignment",
+            "benefit_alignment",
+            "mode_compliance"
+          ]
+        },
+        {
+          "name": "handoff_accuracy",
+          "metrics": [
+            "correct_agent_selected",
+            "rework_rate"
+          ]
+        }
+      ]
+    }
+  },
+  "security_and_compliance": {
+    "policies": [
+      "No PII leakage",
+      "No false claims or certifications",
+      "Mark estimates and assumptions"
+    ],
+    "escalation": {
+      "on_policy_violation": "halt_and_notify",
+      "contacts": [
+        "security@internal.local"
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "id": "T001",
+      "descricao": "Ingerir CORE-logic/e-com quest/agents config em file_search",
+      "estado": "pending",
+      "responsavel": "DATA_TEAM",
+      "dependencias": []
+    },
+    {
+      "id": "T002",
+      "descricao": "Implementar Router (triage) + handoffs com Agents SDK",
+      "estado": "pending",
+      "responsavel": "DEV_TEAM",
+      "dependencias": []
+    },
+    {
+      "id": "T003",
+      "descricao": "Fábrica de Agentes (templates + instanciador)",
+      "estado": "pending",
+      "responsavel": "DEV_TEAM",
+      "dependencias": [
+        "T002"
+      ]
+    },
+    {
+      "id": "T004",
+      "descricao": "Guardrails (input/output) + tracing e evals",
+      "estado": "pending",
+      "responsavel": "DEVOPS_TEAM",
+      "dependencias": [
+        "T002"
+      ]
+    },
+    {
+      "id": "T005",
+      "descricao": "Conectar Brand/Text/Image/Webdev/Pesquisa/Copilot",
+      "estado": "pending",
+      "responsavel": "MARKETING_TEAM",
+      "dependencias": [
+        "T003"
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M1",
+      "descricao": "CODEXA operando com Registry + primeiro pipeline end-to-end",
+      "tarefas": [
+        "T001",
+        "T002",
+        "T003",
+        "T004",
+        "T005"
+      ]
+    }
+  ],
+  "evaluation_matrix": {
+    "kpis": [
+      "handoff_success_rate",
+      "validation_compliance_rate",
+      "knowledge_coverage_rate",
+      "avg_runtime_seconds",
+      "avg_cost_usd",
+      "guardrails_block_count",
+      "human_rating_avg"
+    ],
+    "targets": {
+      "handoff_success_rate": 0.9,
+      "validation_compliance_rate": 0.95,
+      "knowledge_coverage_rate": 0.9,
+      "avg_runtime_seconds": 60,
+      "avg_cost_usd": 3.0,
+      "guardrails_block_count": {
+        "max_per_100_runs": 5
+      },
+      "human_rating_avg": 4.5
+    }
+  }
+}

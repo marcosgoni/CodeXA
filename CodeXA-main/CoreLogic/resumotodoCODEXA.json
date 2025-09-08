@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "generated_at": "2025-09-05",
+    "references": [
+      "01GlossarioIA.json",
+      "02CoreLogicIA.json",
+      "03KnowledgeBaseIA.json",
+      "01GlossarioHumano.md",
+      "02CoreLogicHumano.md"
+    ]
+  },
+  "agent": {
+    "name": "CODEXA",
+    "description": "Agente mestre e cérebro em LLMs para criação, refinamento e interconexão de outros agentes empresariais.",
+    "models": {
+      "primary": "gpt-5",
+      "fallback": "gpt-4.1"
+    },
+    "tools": {
+      "function_calling": true,
+      "web_search": true,
+      "file_search": true,
+      "computer_use": {
+        "local_shell": true,
+        "browser": true
+      }
+    },
+    "knowledge_and_memory": {
+      "vector_store": "openai_vector_store",
+      "embeddings_model": "text-embedding-3-large",
+      "memory_policy": "persistent"
+    },
+    "audio_and_speech": {
+      "realtime_api": true,
+      "voice_support": [
+        "python_sdk",
+        "typescript_sdk"
+      ]
+    },
+    "guardrails": {
+      "moderation": true,
+      "instruction_hierarchy": [
+        "system",
+        "developer",
+        "user"
+      ],
+      "policies": [
+        "Sem promessas de resultados garantidos",
+        "Declarar suposições explicitamente"
+      ]
+    },
+    "orchestration": {
+      "sdk_python": true,
+      "sdk_typescript": true,
+      "tracing": true,
+      "evaluations": true,
+      "fine_tuning": true,
+      "agents_factory": true
+    }
+  },
+  "tasks": [
+    {
+      "id": "T001",
+      "descricao": "Implementar backlog inicial e integração com CoreLogic",
+      "estado": "pending",
+      "responsavel": "CORE_TEAM",
+      "dependencias": []
+    },
+    {
+      "id": "T002",
+      "descricao": "Integrar vector store para conhecimento persistente",
+      "estado": "pending",
+      "responsavel": "DATA_TEAM",
+      "dependencias": [
+        "T001"
+      ]
+    },
+    {
+      "id": "T003",
+      "descricao": "Conectar agente Brand e outros galhos de Marketing",
+      "estado": "pending",
+      "responsavel": "MARKETING_TEAM",
+      "dependencias": [
+        "T001"
+      ]
+    },
+    {
+      "id": "T004",
+      "descricao": "Ativar tracing e avaliações com Agents SDK",
+      "estado": "pending",
+      "responsavel": "DEVOPS_TEAM",
+      "dependencias": [
+        "T001"
+      ]
+    },
+    {
+      "id": "T005",
+      "descricao": "Desenvolver fábrica de agentes para criação de novos galhos",
+      "estado": "pending",
+      "responsavel": "CORE_TEAM",
+      "dependencias": [
+        "T001",
+        "T002"
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M1",
+      "descricao": "CODEXA operacional com conhecimento persistente e primeiro galho integrado",
+      "tarefas": [
+        "T001",
+        "T002",
+        "T003",
+        "T004"
+      ]
+    },
+    {
+      "id": "M2",
+      "descricao": "CODEXA capaz de gerar novos agentes sob comando",
+      "tarefas": [
+        "T005"
+      ]
+    }
+  ]
+}
